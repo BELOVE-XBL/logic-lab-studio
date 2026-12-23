@@ -1,642 +1,421 @@
 /**
- * 事件绑定模块：顶栏控制、动作分发、键盘快捷键与画布指针交互
- * 从 app.js 拆分出来，保持主控逻辑清晰；所有业务操作通过 env 上下文回调完成。
+ * 界面事件绑定模块：顶栏/工具栏、全局 data-action 事件派发、键盘快捷键与画布指针交互。
+ * 所有业务动作通过 env 注入，保持与主控制器状态一致。
  */
+
+import { EXPERIMENTS, getExperimentById } from '../core/experiments.js';
+import { updateComponent, removeWire, disconnectPin, disconnectComponent } from '../core/model.js';
+import { getSwitchVariables } from '../core/engine.js';
+import { pinKey } from '../core/geometry.js';
+import { generateTruthTableCsv } from '../core/report.js';
+import { renderExportSvg } from './svg-renderer.js';
 
 export function createEventBindings(env) {
   const {
     $,
-    app,
-    getExp,
-    refresh,
-    scheduleRender,
-    rerenderLeft,
-    rerenderRight,
-    openTruthModal,
-    openReportModal,
-    openProjectModal,
-    openHelpModal,
-    closeModal,
-    saveProjectFile,
-    importProjectFile,
-    addComponentAt,
-    deleteSelected,
-    pushHistory,
+    $$,
+    META_STORAGE_KEY,
+    addCompFromPalette,
+    assistAllSteps,
+    assistStepById,
+    attemptConnect,
+    centerOnComps,
+    clearAllWires,
     commitCircuit,
-    connectPins,
-    autoConnectNextUnconnected,
-    autoConnectAllRemaining,
-    selectCurrentStep,
-    sendClockPulse,
-    setClockRunning,
+    deleteSelected,
+    dom,
+    duplicateSelected,
+    esc,
+    fitToView,
     loadExperiment,
-    verifyCurrentExperiment,
-    loadPresetModel,
-    exportStandaloneSvg,
+    loadImportedCircuit,
+    measureView,
+    mirrorSelected,
+    newBlankCircuit,
+    pinRefLabel,
+    pushHistorySnapshot,
+    redo,
+    renderAll,
+    renderCanvas,
+    renderContextBanner,
+    renderInsightsBar,
+    renderLeftPanel,
+    renderRightPanel,
+    renderSelectionActions,
+    renderStatus,
+    resetSimStateOnly,
+    runSimulation,
+    scheduleAutosave,
+    sendClockPulse,
+    setSwitchValue,
+    state,
+    toWorld,
     toast,
-    fitView,
-    centerOnPin,
+    toggleAutoClock,
+    toggleCompValue,
+    undo,
+    updateSideTabButtons,
+    updateViewportTransform,
     zoomAt,
-    getPinScreenPosition
+    runtime,
+    downloadText,
+    openModal,
+    closeModal,
+    getDefaultTruthVarIds,
+    computeCurrentTruthTable,
+    findCurrentLiveRowIndex,
+    openTruthModal,
+    renderTruthModalBody,
+    renderVerificationResultHtml,
+    runAndShowVerification,
+    renderVerificationModalOnly,
+    buildReportContext,
+    bundleSvgFilename,
+    openReportModal,
+    computeReportDefaultMeta,
+    renderReportModalBody,
+    openFileModal,
+    openHelpModal
   } = env;
 
-  function bindTopControls() {
-    $('#experiment-select').addEventListener('change', (e) => {
-      loadExperiment(e.target.value, 'practice');
-    });
-
-    $('#seg-practice').addEventListener('click', () => {
-      const exp = getExp();
-      if (!exp) {
-        toast('当前为自定义电路，先选择一个内置实验即可使用闯关模式', 'info');
-        return;
-      }
-      if (app.mode !== 'practice') loadExperiment(exp.id, 'practice');
-    });
-
-    $('#seg-demo').addEventListener('click', () => {
-      const exp = getExp();
-      if (!exp) {
-        toast('当前为自定义电路，先选择一个内置实验即可加载演示', 'info');
-        return;
-      }
-      if (app.mode !== 'demo') loadExperiment(exp.id, 'demo');
-    });
-
-    $('#btn-truth').addEventListener('click', openTruthModal);
-    $('#btn-report').addEventListener('click', openReportModal);
-    $('#btn-project').addEventListener('click', openProjectModal);
-    $('#btn-help').addEventListener('click', openHelpModal);
-
-    $('#btn-undo').addEventListener('click', undo);
-    $('#btn-redo').addEventListener('click', redo);
-    $('#btn-fit').addEventListener('click', fitView);
-    $('#btn-verify').addEventListener('click', () => verifyCurrentExperiment(true));
-    $('#btn-erc-pill').addEventListener('click', () => {
-      app.rightTab = 'diagnostics';
-      document.body.classList.remove('hide-right');
-      refresh();
-    });
-
-    $('#btn-pulse').addEventListener('click', () => sendClockPulse());
-    $('#btn-run-clock').addEventListener('click', () => setClockRunning(!app.clockRunning));
-
-    $('#chk-power-dots').addEventListener('change', (e) => {
-      app.showPowerWires = e.target.checked;
-      refresh();
-    });
-    $('#chk-float-pullup').addEventListener('change', (e) => {
-      app.floatingPullup = e.target.checked;
-      refresh();
-    });
-
-    $('#btn-toggle-left').addEventListener('click', () => {
-      document.body.classList.toggle('hide-left');
-      setTimeout(() => { fitView(false); }, 30);
-    });
-    $('#btn-toggle-right').addEventListener('click', () => {
-      document.body.classList.toggle('hide-right');
-      setTimeout(() => { fitView(false); }, 30);
-    });
-
-    $('.topbar-left-tabs')?.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-left-tab]');
-      if (btn) {
-        app.leftTab = btn.dataset.leftTab;
-        rerenderLeft();
-      }
-    });
-
-    $('.side-tabs')?.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-right-tab]');
-      if (btn) {
-        app.rightTab = btn.dataset.rightTab;
-        document.querySelectorAll('.side-tabs [data-right-tab]').forEach((b) => b.classList.toggle('active', b === btn));
-        rerenderRight();
-      }
-    });
-
-    document.querySelectorAll('.left-panel-tabs .side-tab').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        app.leftTab = btn.dataset.leftTab;
-        document.querySelectorAll('.left-panel-tabs .side-tab').forEach((b) => b.classList.toggle('active', b === btn));
-        rerenderLeft();
-      });
-    });
-  }
-
-  function undo() {
-    if (!app.history.length) return;
-    app.redoStack.push(JSON.parse(JSON.stringify(app.circuit)));
-    app.circuit = app.history.pop();
-    app.pendingFrom = null;
-    refresh();
-  }
-
-  function redo() {
-    if (!app.redoStack.length) return;
-    app.history.push(JSON.parse(JSON.stringify(app.circuit)));
-    app.circuit = app.redoStack.pop();
-    app.pendingFrom = null;
-    refresh();
-  }
-
-  function bindActionDelegation() {
-    document.body.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-action]');
-      if (!btn) return;
-      const action = btn.dataset.action;
-
-      switch (action) {
-        case 'goto-step': {
-          app.activeStepIndex = Number(btn.dataset.index);
-          app.leftTab = 'guide';
-          document.querySelectorAll('.left-panel-tabs .side-tab').forEach((b) => b.classList.toggle('active', b.dataset.leftTab === 'guide'));
-          refresh();
-          break;
-        }
-        case 'auto-connect-step': {
-          autoConnectNextUnconnected(true);
-          break;
-        }
-        case 'auto-connect-all': {
-          autoConnectAllRemaining();
-          break;
-        }
-        case 'next-step': {
-          selectCurrentStep(true);
-          break;
-        }
-        case 'load-demo': {
-          const exp = getExp();
-          if (exp) loadExperiment(exp.id, 'demo');
-          break;
-        }
-        case 'reset-practice': {
-          const exp = getExp();
-          if (exp) loadExperiment(exp.id, 'practice');
-          break;
-        }
-        case 'clear-wires': {
-          if (!app.circuit.wires.length) {
-            toast('当前画布本来就没有导线', 'info');
-            return;
-          }
-          pushHistory();
-          commitCircuit({ ...app.circuit, wires: [] });
-          app.selectedWireId = null;
-          toast('已清空全部导线，元件位置保持不变');
-          break;
-        }
-        case 'add-component': {
-          addComponentAt(btn.dataset.type);
-          break;
-        }
-        case 'locate-pins': {
-          const keys = (btn.dataset.pins || '').split(',').filter(Boolean);
-          if (keys.length) {
-            app.flashPinKeys = keys;
-            const [cid, pnum] = keys[0].split(':');
-            centerOnPin(cid, Number(pnum));
-            setTimeout(() => {
-              app.flashPinKeys = [];
-              scheduleRender();
-            }, 3800);
-          }
-          break;
-        }
-        case 'locate-diag': {
-          const idx = Number(btn.dataset.index);
-          const d = app.simResult?.diagnostics?.[idx];
-          if (d) {
-            app.highlightNetId = d.netId || null;
-            const pins = (d.pins || []).map(([c, p]) => `${c}:${p}`);
-            app.flashPinKeys = pins;
-            if (d.pins?.[0]) centerOnPin(d.pins[0][0], d.pins[0][1]);
-            scheduleRender();
-            setTimeout(() => {
-              app.flashPinKeys = [];
-              scheduleRender();
-            }, 4200);
-          }
-          break;
-        }
-        case 'select-chip-pinout': {
-          app.pinoutChipId = btn.dataset.compId;
-          app.rightTab = 'pinout';
-          document.querySelectorAll('.side-tabs [data-right-tab]').forEach((b) => b.classList.toggle('active', b.dataset.rightTab === 'pinout'));
-          rerenderRight();
-          break;
-        }
-        case 'delete-selected': {
-          deleteSelected();
-          break;
-        }
-        case 'duplicate-comp': {
-          duplicateSelectedComp();
-          break;
-        }
-        case 'mirror-comp': {
-          mirrorSelectedComp();
-          break;
-        }
-        case 'rotate-step-nav': {
-          const dir = Number(btn.dataset.dir || 1);
-          const total = getExp()?.steps?.length || 1;
-          app.activeStepIndex = Math.max(0, Math.min(total - 1, (app.activeStepIndex || 0) + dir));
-          refresh();
-          break;
-        }
-        case 'open-truth': openTruthModal(); break;
-        case 'open-report': openReportModal(); break;
-        case 'open-project': openProjectModal(); break;
-        case 'export-svg': exportStandaloneSvg(); break;
-        case 'export-project-json': saveProjectFile(); break;
-        case 'trigger-import-json': {
-          $('#file-import-json').click();
-          break;
-        }
-        case 'close-modal': closeModal(); break;
-        case 'send-pulse': sendClockPulse(); break;
-        case 'verify-now': verifyCurrentExperiment(true); break;
-        case 'focus-comp': {
-          const comp = app.circuit.components.find((c) => c.id === btn.dataset.compId);
-          if (comp) {
-            app.selectedCompId = comp.id;
-            app.selectedWireId = null;
-            app.rightTab = 'props';
-            document.querySelectorAll('.side-tabs [data-right-tab]').forEach((b) => b.classList.toggle('active', b.dataset.rightTab === 'props'));
-            centerOnPin(comp.id, getFirstPinNum(comp));
-            refresh();
-          }
-          break;
-        }
-        default:
-          break;
-      }
-    });
-
-    $('#file-import-json').addEventListener('change', async (e) => {
-      const file = e.target.files?.[0];
-      if (file) await importProjectFile(file);
-      e.target.value = '';
-    });
-
-    // 属性面板输入实时绑定
-    document.addEventListener('input', (e) => {
-      const el = e.target;
-      if (!el.dataset || !el.dataset.prop) return;
-      const comp = app.circuit.components.find((c) => c.id === app.selectedCompId);
-      if (!comp) return;
-      const prop = el.dataset.prop;
-      let value = el.type === 'checkbox' ? (el.checked ? 1 : 0) : el.type === 'number' ? Number(el.value) : el.value;
-      if (prop === 'activeLow') value = el.checked;
-      if (prop === 'mirror') value = el.checked;
-      pushHistory();
-      comp[prop] = value;
-      if (prop === 'frequency') comp.frequency = Math.max(0.2, Math.min(20, Number(value) || 1));
-      refresh({ skipRight: el.type === 'text' });
-    });
-
-    document.addEventListener('change', (e) => {
-      const el = e.target;
-      if (el.dataset && el.dataset.prop) {
-        rerenderRight();
-      }
-    });
-
-    // Modal 背景点击关闭
-    document.addEventListener('mousedown', (e) => {
-      if (e.target.classList && e.target.classList.contains('modal-backdrop')) {
-        closeModal();
-      }
-    });
-  }
-
-  function getFirstPinNum(comp) {
-    const { getComponentDef } = env.chipsApi;
-    const def = getComponentDef(comp.type);
-    return def?.pins?.[0]?.num || 1;
-  }
-
-  function duplicateSelectedComp() {
-    const comp = app.circuit.components.find((c) => c.id === app.selectedCompId);
-    if (!comp) return;
-    pushHistory();
-    const newId = env.nextCompId(comp.type);
-    const copy = { ...JSON.parse(JSON.stringify(comp)), id: newId, x: comp.x + 36, y: comp.y + 36, label: `${comp.label}_copy` };
-    commitCircuit({ ...app.circuit, components: [...app.circuit.components, copy] });
-    app.selectedCompId = newId;
-    toast(`已复制为 ${copy.label}`);
-  }
-
-  function mirrorSelectedComp() {
-    const comp = app.circuit.components.find((c) => c.id === app.selectedCompId);
-    if (!comp || (comp.type !== 'INPUT' && comp.type !== 'LED' && comp.type !== 'CLOCK')) {
-      toast('开关、时钟源和指示灯支持左右镜像，芯片请按缺口方向识别引脚', 'info');
-      return;
-    }
-    pushHistory();
-    comp.mirror = !comp.mirror;
-    refresh();
-  }
-
-  // ---------------- 键盘快捷键 ----------------
-  function onKeyDown(e) {
-    const tag = (e.target && e.target.tagName) || '';
-    const inField = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target?.isContentEditable;
-
-    if (e.key === 'Escape') {
-      if (document.querySelector('.modal-backdrop')) {
-        closeModal();
-        return;
-      }
-      if (app.pendingFrom) {
-        app.pendingFrom = null;
-        scheduleRender();
-        toast('已取消当前连线', 'info');
-      }
-      return;
-    }
-
-    if (inField) return;
-
-    const mod = e.ctrlKey || e.metaKey;
-    if (mod && e.key.toLowerCase() === 'z') {
-      e.preventDefault();
-      if (e.shiftKey) redo();
-      else undo();
-    } else if (mod && e.key.toLowerCase() === 'y') {
-      e.preventDefault();
-      redo();
-    } else if (mod && e.key.toLowerCase() === 'd') {
-      e.preventDefault();
-      duplicateSelectedComp();
-    } else if (mod && e.key.toLowerCase() === 's') {
-      e.preventDefault();
-      openReportModal();
-    } else if (e.key === 'Delete' || e.key === 'Backspace') {
-      e.preventDefault();
-      deleteSelected();
-    } else if (e.key === 'f' || e.key === 'F') {
-      mirrorSelectedComp();
-    } else if (e.key === '0') {
-      fitView();
-    } else if (e.key === 't' || e.key === 'T') {
-      openTruthModal();
-    } else if (e.key === 'p' || e.key === 'P') {
-      sendClockPulse();
-    }
-  }
-
-  // ---------------- 画布指针交互 ----------------
-  function bindCanvasPointer() {
-    const stage = $('#canvas-stage');
-    let dragState = null;
-
-    function clientToWorld(clientX, clientY) {
-      const rect = stage.getBoundingClientRect();
-      return {
-        x: (clientX - rect.left - app.panX) / app.zoom,
-        y: (clientY - rect.top - app.panY) / app.zoom
-      };
-    }
-
-    stage.addEventListener('contextmenu', (e) => {
-      e.preventDefault();
-      const pinEl = e.target.closest('[data-pin]');
-      if (pinEl) {
-        disconnectPinPins(pinEl.dataset.comp, Number(pinEl.dataset.pin));
-        return;
-      }
-      const wireEl = e.target.closest('[data-wire]');
-      if (wireEl) {
-        pushHistory();
-        const wid = wireEl.dataset.wire;
-        commitCircuit({ ...app.circuit, wires: app.circuit.wires.filter((w) => w.id !== wid) });
-        if (app.selectedWireId === wid) app.selectedWireId = null;
-        toast('已删除该导线');
-        return;
-      }
-      const compEl = e.target.closest('[data-comp-body]');
-      if (compEl) {
-        app.selectedCompId = compEl.dataset.compBody;
-        app.selectedWireId = null;
-        app.rightTab = 'props';
-        document.querySelectorAll('.side-tabs [data-right-tab]').forEach((b) => b.classList.toggle('active', b.dataset.rightTab === 'props'));
-        refresh();
-      }
-    });
-
-    function disconnectPinPins(compId, pinNum) {
-      const hit = app.circuit.wires.filter(
-        (w) => (w.from.comp === compId && Number(w.from.pin) === pinNum) || (w.to.comp === compId && Number(w.to.pin) === pinNum)
-      );
-      if (!hit.length) return;
-      pushHistory();
-      const ids = new Set(hit.map((w) => w.id));
-      commitCircuit({ ...app.circuit, wires: app.circuit.wires.filter((w) => !ids.has(w.id)) });
-      toast(`已断开该引脚的 ${hit.length} 根连线`);
-    }
-
-    stage.addEventListener('pointerdown', (e) => {
-      if (e.button === 2) return; // 右键交给 contextmenu
-      const pinEl = e.target.closest('[data-pin]');
-      const wireEl = e.target.closest('[data-wire]');
-      const compEl = e.target.closest('[data-comp-body]');
-
-      if (pinEl) {
-        const compId = pinEl.dataset.comp;
-        const pinNum = Number(pinEl.dataset.pin);
-        if (app.pendingFrom) {
-          if (app.pendingFrom.comp !== compId || app.pendingFrom.pin !== pinNum) {
-            connectPins(app.pendingFrom, { comp: compId, pin: pinNum });
-            app.pendingFrom = null;
-            refresh();
-            return;
-          }
-          app.pendingFrom = null;
-          scheduleRender();
-          return;
-        }
-        // 开始拖拽连线：若原地松开且未移动，视为点选进入 pendingFrom
-        dragState = {
-          kind: 'pin',
-          compId,
-          pinNum,
-          startX: e.clientX,
-          startY: e.clientY,
-          moved: false
-        };
-        stage.setPointerCapture(e.pointerId);
-        e.preventDefault();
-        return;
-      }
-
-      if (wireEl) {
-        app.selectedWireId = wireEl.dataset.wire;
-        app.selectedCompId = null;
-        app.highlightNetId = null;
-        refresh();
-        return;
-      }
-
-      if (compEl) {
-        const compId = compEl.dataset.compBody;
-        const comp = app.circuit.components.find((c) => c.id === compId);
-        if (!comp) return;
-        app.selectedCompId = compId;
-        app.selectedWireId = null;
-        app.pendingFrom = null;
-        const world = clientToWorld(e.clientX, e.clientY);
-        dragState = {
-          kind: 'comp',
-          compId,
-          offsetX: comp.x - world.x,
-          offsetY: comp.y - world.y,
-          startX: e.clientX,
-          startY: e.clientY,
-          moved: false,
-          snapshotPushed: false
-        };
-        stage.setPointerCapture(e.pointerId);
-        scheduleRender();
-        rerenderRight();
-        e.preventDefault();
-        return;
-      }
-
-      // 空白画布：取消选择并平移
-      app.pendingFrom = null;
-      app.highlightNetId = null;
-      if (app.selectedCompId || app.selectedWireId) {
-        app.selectedCompId = null;
-        app.selectedWireId = null;
-        rerenderRight();
-      }
-      dragState = {
-        kind: 'pan',
-        startX: e.clientX,
-        startY: e.clientY,
-        panX: app.panX,
-        panY: app.panY
-      };
-      stage.setPointerCapture(e.pointerId);
-      scheduleRender();
-    });
-
-    stage.addEventListener('pointermove', (e) => {
-      if (app.pendingFrom && !dragState) {
-        app.pointerWorld = clientToWorld(e.clientX, e.clientY);
-        scheduleRender();
-        return;
-      }
-      if (!dragState) return;
-      const dx = e.clientX - dragState.startX;
-      const dy = e.clientY - dragState.startY;
-      if (Math.hypot(dx, dy) > 4) dragState.moved = true;
-
-      if (dragState.kind === 'pan') {
-        app.panX = dragState.panX + dx;
-        app.panY = dragState.panY + dy;
-        scheduleRender();
-      } else if (dragState.kind === 'comp') {
-        if (!dragState.moved) return;
-        if (!dragState.snapshotPushed) {
-          pushHistory();
-          dragState.snapshotPushed = true;
-        }
-        const world = clientToWorld(e.clientX, e.clientY);
-        const comp = app.circuit.components.find((c) => c.id === dragState.compId);
-        if (comp) {
-          comp.x = Math.round((world.x + dragState.offsetX) / 4) * 4;
-          comp.y = Math.round((world.y + dragState.offsetY) / 4) * 4;
-          scheduleRender();
-        }
-      } else if (dragState.kind === 'pin' && dragState.moved) {
-        app.pointerWorld = clientToWorld(e.clientX, e.clientY);
-        app.pendingFrom = { comp: dragState.compId, pin: dragState.pinNum };
-        scheduleRender();
-      }
-    });
-
-    stage.addEventListener('pointerup', (e) => {
-      if (!dragState) return;
-      if (dragState.kind === 'pin') {
-        const targetPin = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('[data-pin]');
-        if (dragState.moved) {
-          if (targetPin) {
-            const tc = targetPin.dataset.comp;
-            const tp = Number(targetPin.dataset.pin);
-            if (tc !== dragState.compId || tp !== dragState.pinNum) {
-              connectPins({ comp: dragState.compId, pin: dragState.pinNum }, { comp: tc, pin: tp });
-            }
-          }
-          app.pendingFrom = null;
-          app.pointerWorld = null;
-          refresh();
-        } else {
-          // 纯点击引脚：进入待连接状态，并高亮所属网络
-          app.pendingFrom = { comp: dragState.compId, pin: dragState.pinNum };
-          app.selectedCompId = null;
-          app.selectedWireId = null;
-          scheduleRender();
-        }
-      } else if (dragState.kind === 'comp') {
-        if (dragState.moved) {
-          // 移动完成，确保持久化与面板同步
-          refresh();
-        } else {
-          const comp = app.circuit.components.find((c) => c.id === dragState.compId);
-          if (comp && comp.type === 'INPUT') {
-            pushHistory();
-            comp.value = Number(comp.value) ? 0 : 1;
-            refresh();
-          } else if (comp && comp.type === 'CLOCK') {
-            pushHistory();
-            comp.value = Number(comp.value) ? 0 : 1;
-            refresh();
-          }
-        }
-      }
-      try { stage.releasePointerCapture(e.pointerId); } catch { /* ignore */ }
-      dragState = null;
-    });
-
-    stage.addEventListener('pointercancel', () => {
-      if (dragState?.kind === 'comp' && dragState.moved) refresh();
-      dragState = null;
-      app.pendingFrom = null;
-      app.pointerWorld = null;
-      scheduleRender();
-    });
-
-    // 双击引脚拆线、双击元件镜像
-    stage.addEventListener('dblclick', (e) => {
-      const pinEl = e.target.closest('[data-pin]');
-      if (pinEl) {
-        disconnectPinPins(pinEl.dataset.comp, Number(pinEl.dataset.pin));
-        return;
-      }
-      const compEl = e.target.closest('[data-comp-body]');
-      if (compEl) {
-        app.selectedCompId = compEl.dataset.compBody;
-        mirrorSelectedComp();
-      }
-    });
-
-    stage.addEventListener('wheel', (e) => {
-      e.preventDefault();
-      const factor = e.deltaY < 0 ? 1.1 : 0.9;
-      const rect = stage.getBoundingClientRect();
-      const sx = e.clientX - rect.left;
-      const sy = e.clientY - rect.top;
-      zoomAt(factor, sx, sy);
-    }, { passive: false });
-
-    window.addEventListener('keydown', onKeyDown);
-    window.addEventListener('resize', () => scheduleRender());
-  }
-
-  return { bindTopControls, bindActionDelegation, bindCanvasPointer };
+function updateRightTab(tab) {
+  state.activeRightTab = tab;
+  updateSideTabButtons();
+  renderRightPanel(true);
 }
+
+function updateLeftTab(tab) {
+  state.activeLeftTab = tab;
+  updateSideTabButtons();
+  renderLeftPanel(true);
+}
+
+function bindTopControls() {
+  // 实验下拉框填充
+  dom.expSelect.innerHTML = `<option value="" disabled>选择内置实验…</option>` +
+    EXPERIMENTS.map((e) => `<option value="${esc(e.id)}">${esc(e.code)} · ${esc(e.shortTitle)}（${esc(e.level)}）</option>`).join('');
+
+  dom.expSelect.addEventListener('change', () => {
+    const id = dom.expSelect.value;
+    if (id) loadExperiment(id, state.mode);
+  });
+
+  dom.modeDemoBtn.addEventListener('click', () => {
+    if (state.experiment && state.mode !== 'demo') loadExperiment(state.experiment, 'demo');
+    else if (!state.experiment) loadExperiment('nand-basic', 'demo');
+  });
+  dom.modePracticeBtn.addEventListener('click', () => {
+    const exp = state.experiment || getExperimentById(dom.expSelect.value) || EXPERIMENTS[0];
+    if (!state.experiment || state.mode !== 'practice') loadExperiment(exp, 'practice');
+  });
+  dom.reloadExpBtn.addEventListener('click', () => {
+    const exp = state.experiment || getExperimentById(dom.expSelect.value) || EXPERIMENTS[0];
+    loadExperiment(exp, state.mode);
+  });
+
+  dom.toggleLeftBtn.addEventListener('click', () => {
+    document.body.classList.toggle('hide-left');
+    dom.toggleLeftBtn.textContent = document.body.classList.contains('hide-left') ? '▶' : '◀';
+    measureView();
+    updateViewportTransform();
+  });
+  dom.toggleRightBtn.addEventListener('click', () => {
+    document.body.classList.toggle('hide-right');
+    dom.toggleRightBtn.textContent = document.body.classList.contains('hide-right') ? '◀' : '▶';
+    measureView();
+    updateViewportTransform();
+  });
+
+  $$('.side-tab').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.leftTab) updateLeftTab(btn.dataset.leftTab);
+      if (btn.dataset.rightTab) updateRightTab(btn.dataset.rightTab);
+    });
+  });
+
+  dom.openTruthBtn.addEventListener('click', openTruthModal);
+  dom.openReportBtn.addEventListener('click', openReportModal);
+  dom.openFileBtn.addEventListener('click', openFileModal);
+  dom.openHelpBtn.addEventListener('click', openHelpModal);
+  dom.undoBtn.addEventListener('click', undo);
+  dom.redoBtn.addEventListener('click', redo);
+  dom.zoomOutBtn.addEventListener('click', () => zoomAt(1 / 1.2));
+  dom.zoomInBtn.addEventListener('click', () => zoomAt(1.2));
+  dom.zoomFitBtn.addEventListener('click', fitToView);
+  dom.clearWiresBtn.addEventListener('click', clearAllWires);
+  dom.resetStateBtn.addEventListener('click', resetSimStateOnly);
+  dom.clockPulseBtn.addEventListener('click', sendClockPulse);
+  dom.clockAutoBtn.addEventListener('click', toggleAutoClock);
+  dom.ttlPullUpToggle.addEventListener('change', () => {
+    state.ttlPullUp = dom.ttlPullUpToggle.checked;
+    runSimulation();
+    renderAll();
+    toast(state.ttlPullUp ? '已开启「TTL 悬空近似高」对比模式：浮空 Z 输入内部近似按高电平读取（导线颜色仍显示 Z 提醒你它确实悬空）' : '已关闭 TTL 悬空近似：悬空输入输出按严格 Z/不定状态传播');
+  });
+  dom.ercPill.addEventListener('click', () => {
+    updateRightTab('diagnostics');
+    if (window.innerWidth < 1200) document.body.classList.remove('hide-right');
+  });
+  dom.runVerifyBtn.addEventListener('click', runAndShowVerification);
+
+  // Modal 开关
+  dom.modalCloseBtn.addEventListener('click', closeModal);
+  dom.modalBackdrop.addEventListener('click', (e) => {
+    if (e.target === dom.modalBackdrop) closeModal();
+  });
+
+  dom.importFileInput.addEventListener('change', () => {
+    const file = dom.importFileInput.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result));
+        loadImportedCircuit(parsed, `文件「${file.name}」`);
+        closeModal();
+      } catch (err) {
+        toast(`导入失败：${err.message}`, 'err');
+      }
+      dom.importFileInput.value = '';
+    };
+    reader.onerror = () => toast('读取文件失败', 'err');
+    reader.readAsText(file, 'utf-8');
+  });
+}
+
+function bindActionDelegation() {
+  document.addEventListener('click', (e) => {
+    const stopper = e.target.closest('[data-stop="1"]');
+    const el = e.target.closest('[data-action]');
+    if (!el) return;
+    const action = el.dataset.action;
+
+    switch (action) {
+      case 'close-modal':
+        closeModal();
+        break;
+      case 'cancel-pending':
+        state.pendingFrom = null;
+        renderAll();
+        break;
+      case 'clear-net-highlight':
+        state.highlightNetId = null;
+        state.selectedWireId = null;
+        renderAll();
+        break;
+      case 'assist-active-step':
+        if (state.activeStepId) assistStepById(state.activeStepId);
+        break;
+      case 'pick-step': {
+        if (stopper) break;
+        state.activeStepId = el.dataset.id;
+        renderLeftPanel();
+        renderCanvas();
+        renderContextBanner();
+        break;
+      }
+      case 'assist-step':
+        assistStepById(el.dataset.id);
+        break;
+      case 'center-step': {
+        const step = state.experiment?.steps.find((s) => s.id === el.dataset.id);
+        if (!step) break;
+        const compIds = new Set(step.pairs.flatMap(([a, b]) => [a[0], b[0]]));
+        centerOnComps([...compIds]);
+        break;
+      }
+      case 'switch-mode':
+        if (state.experiment) loadExperiment(state.experiment, el.dataset.mode);
+        else loadExperiment('nand-basic', el.dataset.mode);
+        break;
+      case 'assist-all':
+        if (state.modalKind) closeModal();
+        assistAllSteps();
+        break;
+      case 'load-exp-card':
+        loadExperiment(el.dataset.id, state.mode);
+        break;
+      case 'open-picker-blank-back':
+        updateLeftTab('palette');
+        break;
+      case 'add-comp':
+        addCompFromPalette(el.dataset.type);
+        break;
+      case 'new-blank':
+      case 'modal-new-blank':
+        if (state.modalKind) closeModal();
+        newBlankCircuit();
+        break;
+      case 'modal-reload-current':
+        if (state.experiment) { closeModal(); loadExperiment(state.experiment, state.mode); }
+        break;
+      case 'locate-wire': {
+        const wire = state.circuit.wires.find((w) => w.id === el.dataset.id);
+        if (!wire) break;
+        const before = dom.leftPanel.scrollTop;
+        state.selectedWireId = wire.id;
+        state.selectedCompId = null;
+        renderCanvas();
+        renderSelectionActions();
+        if (el.dataset.id && e.target.closest('.wire-row')) {
+          dom.leftPanel.scrollTop = before;
+        } else {
+          const compIds = [wire.from.comp, wire.to.comp];
+          centerOnComps(compIds);
+          updateRightTab('inspector');
+        }
+        renderStatus();
+        break;
+      }
+      case 'locate-diag': {
+        const d = state.simulation.diagnostics[Number(el.dataset.idx)];
+        if (!d || !d.targets.length) { toast('该提示没有具体引脚坐标'); break; }
+        const compIds = [...new Set(d.targets.map((t) => t.compId))];
+        centerOnComps(compIds);
+        state.flashPinKeys = d.targets.map((t) => pinKey(t.compId, t.pinNum));
+        const first = d.targets[0];
+        state.highlightNetId = state.simulation.pinNetOf[pinKey(first.compId, first.pinNum)] || null;
+        renderCanvas();
+        renderContextBanner();
+        clearTimeout(runtime.flashTimer);
+        runtime.flashTimer = setTimeout(() => {
+          state.flashPinKeys = [];
+          renderCanvas();
+        }, 4500);
+        break;
+      }
+      case 'pick-pinout-chip':
+        state.pinoutType = el.dataset.type;
+        state.pinoutInstanceId = state.circuit.components.find((c) => c.type === state.pinoutType)?.id || '';
+        renderRightPanel(true);
+        break;
+      case 'pinout-pin-net': {
+        if (!state.pinoutInstanceId) { toast('画布上当前没有该型号芯片实例，无法定位网络'); break; }
+        const pin = Number(el.dataset.pin);
+        state.highlightNetId = state.simulation.pinNetOf[pinKey(state.pinoutInstanceId, pin)] || null;
+        state.selectedCompId = state.pinoutInstanceId;
+        centerOnComps([state.pinoutInstanceId]);
+        renderCanvas();
+        renderSelectionActions();
+        renderContextBanner();
+        break;
+      }
+      case 'inspector-pin-net': {
+        if (!state.selectedCompId) break;
+        const pin = Number(el.dataset.pin);
+        state.highlightNetId = state.simulation.pinNetOf[pinKey(state.selectedCompId, pin)] || null;
+        renderCanvas();
+        renderContextBanner();
+        break;
+      }
+      case 'select-diagnostics-tab':
+        updateRightTab('diagnostics');
+        break;
+      case 'set-switch-value':
+        if (state.selectedCompId) setSwitchValue(state.selectedCompId, Number(el.dataset.val));
+        break;
+      case 'toggle-selected-comp':
+        if (state.selectedCompId) toggleCompValue(state.selectedCompId);
+        break;
+      case 'mirror-selected-comp':
+        mirrorSelected();
+        break;
+      case 'duplicate-selected-comp':
+        duplicateSelected();
+        break;
+      case 'center-selected-comp':
+        if (state.selectedCompId) centerOnComps([state.selectedCompId]);
+        break;
+      case 'disconnect-selected-comp':
+        if (state.selectedCompId) commitCircuit(disconnectComponent(state.circuit, state.selectedCompId), { toastMsg: '已断开该元件的全部导线' });
+        break;
+      case 'delete-selected':
+        deleteSelected();
+        break;
+      case 'select-wire-net': {
+        const w = state.circuit.wires.find((x) => x.id === state.selectedWireId);
+        if (w) state.highlightNetId = state.simulation.pinNetOf[pinKey(w.from.comp, w.from.pin)] || null;
+        renderCanvas();
+        renderContextBanner();
+        break;
+      }
+      /* 真值表 Modal */
+      case 'truth-refresh': {
+        state.truthSelectedVars = $$('input[name="truth-var-check"]:checked', dom.modalBody).map((i) => i.value);
+        computeCurrentTruthTable();
+        state.truthSelectedRowIdx = findCurrentLiveRowIndex(state.truthData);
+        renderTruthModalBody();
+        break;
+      }
+      case 'truth-preset-vars': {
+        const expDefaults = state.experiment?.defaultVariables || getDefaultTruthVarIds();
+        state.truthSelectedVars = expDefaults;
+        computeCurrentTruthTable();
+        renderTruthModalBody();
+        break;
+      }
+      case 'truth-all-vars': {
+        state.truthSelectedVars = getSwitchVariables(state.circuit).map((v) => v.id);
+        computeCurrentTruthTable();
+        renderTruthModalBody();
+        break;
+      }
+      case 'truth-run-verify':
+        runAndShowVerification();
+        break;
+      case 'verify-retry':
+        state.lastVerification = null;
+        runAndShowVerification();
+        break;
+      case 'truth-apply-selected-row':
+        applyTruthRowToSwitches(state.truthSelectedRowIdx);
+        break;
+      case 'download-truth-csv': {
+        const tt = state.truthData || computeCurrentTruthTable();
+        downloadText(`${bundleSvgFilename()}-真值表.csv`, generateTruthTableCsv(tt), 'text/csv;charset=utf-8');
+        toast('已导出 CSV 真值表（带 UTF-8 BOM，可直接用 Excel 打开不乱码）', 'ok');
+        break;
+      }
+      /* 报告 Modal */
+      case 'report-tab': {
+        saveReportMetaFromInputs();
+        state.reportPreviewTab = el.dataset.tab;
+        buildReportContext();
+        renderReportModalBody();
+        break;
+      }
+      case 'report-refresh-preview': {
+        saveReportMetaFromInputs();
+        buildReportContext();
+        renderReportModalBody();
+        toast('报告预览已更新', 'ok');
+        break;
+      }
+      case 'download-report-html': {
+        saveReportMetaFromInputs();
+        const b = buildReportContext();
+        downloadText(`${b.filenameBase}.html`, b.html, 'text/html;charset=utf-8');
+        toast('已下载打印版 HTML：双击用浏览器打开，点击右上角按钮即可另存为 PDF', 'ok');
+        break;
+      }
+      case 'download-report-md': {
+        saveReportMetaFromInputs();
+        const b = buildReportContext();
+        downloadText(`${b.filenameBase}.md`, b.markdown, 'text/markdown;charset=utf-8');
+        toast('已下载 Markdown 实验报告', 'ok');
+        break;
+      }
+      case 'download-report-svg': {
+        const svg = renderExportSvg(state.circuit, state.simulation, { title: state.experiment?.title || state.circuit.title });
+        downloadText(`${bundleSvgFilename()}-电路图.svg`, svg, 'image/svg+xml;charset=utf-8');
+        toast('已导出高清矢量电路图 SVG（可无损放大插入 Word/PPT）', 'ok');
+        break;
+      }
+      case 'download-report-csv': {
+        saveReportMetaFromInputs();
+        buildReportContext();
+        downloadText(`${bundleSvgFilename()}-真值表.csv`, generateTruthTableCsv(state.reportTruth), 'text/csv;charset=utf-8');
+        toast('已导出真值表 CSV 文件', 'ok');
+        break;
+      }
+      case 'download-projec

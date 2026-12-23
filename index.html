@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LogicLab Studio —— 面向 74LS 数字逻辑实验的引脚级接线、实时仿真、ERC 排错、分步闯关与实验报告导出工作台">
+  <title>LogicLab Studio · 74LS 数电实验接线与验证工作台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1426'/%3E%3Crect x='18' y='14' width='28' height='36' rx='5' fill='%231e293b' stroke='%2322d3ee' stroke-width='3'/%3E%3Ccircle cx='32' cy='14' r='4' fill='%230b1426'/%3E%3Cpath d='M10 22h8M10 32h8M10 42h8M46 22h8M46 32h8M46 42h8' stroke='%2322d3ee' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./src/ui/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 顶部主导航栏 -->
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-icon" viewBox="0 0 40 40" aria-hidden="true">
+          <rect x="9" y="7" width="22" height="26" rx="4" fill="#1e293b" stroke="#22d3ee" stroke-width="2"/>
+          <path d="M15 7a5 5 0 0 0 10 0" fill="#0b1426" stroke="#22d3ee" stroke-width="1.6"/>
+          <path d="M3 13h6M3 20h6M3 27h6M31 13h6M31 20h6M31 27h6" stroke="#22d3ee" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="13" cy="11" r="1.4" fill="#94a3b8"/>
+        </svg>
+        <div>
+          <div class="brand-title">LogicLab Studio</div>
+          <div class="brand-sub">74LS 数电实验接线与验证工作台</div>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <button class="icon-btn" id="toggle-left-btn" title="收起/展开左侧栏">◀</button>
+        <label class="exp-picker">
+          <span class="exp-picker-label">实验</span>
+          <select id="experiment-select" aria-label="选择实验"></select>
+        </label>
+        <div class="segmented" role="group" aria-label="工作模式">
+          <button type="button" data-mode="demo" class="seg-btn active" id="mode-demo-btn">演示模式</button>
+          <button type="button" data-mode="practice" class="seg-btn" id="mode-practice-btn">闯关接线</button>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="reload-exp-btn" title="重新载入当前实验的干净模板">重载模板</button>
+        <button class="icon-btn" id="toggle-right-btn" title="收起/展开右侧栏">▶</button>
+      </div>
+
+      <div class="topbar-actions">
+        <button class="btn btn-outline btn-sm" id="open-truth-btn">真值表</button>
+        <button class="btn btn-primary btn-sm" id="open-report-btn">导出实验报告</button>
+        <button class="btn btn-ghost btn-sm" id="open-file-btn" title="保存或导入工程文件">工程文件</button>
+        <button class="icon-btn" id="open-help-btn" title="新手指南与快捷键">?</button>
+      </div>
+    </header>
+
+    <!-- 次级工具栏：编辑、视图、时钟与 ERC 状态 -->
+    <div class="sub-toolbar">
+      <div class="toolbar-group">
+        <button class="btn btn-tool" id="undo-btn" title="撤销 (Ctrl+Z)">↶ 撤销</button>
+        <button class="btn btn-tool" id="redo-btn" title="重做 (Ctrl+Y)">↷ 重做</button>
+        <span class="toolbar-sep"></span>
+        <button class="btn btn-tool" id="zoom-out-btn" title="缩小 (-)">－</button>
+        <button class="btn btn-tool zoom-label" id="zoom-fit-btn" title="适应画布 (0)">100%</button>
+        <button class="btn btn-tool" id="zoom-in-btn" title="放大 (+)">＋</button>
+        <button class="btn btn-tool" id="clear-wires-btn" title="仅清空所有导线，保留元件位置">清空导线</button>
+        <button class="btn btn-tool" id="reset-state-btn" title="重置触发器等内部存储状态">复位电路状态</button>
+      </div>
+
+      <div class="toolbar-group">
+        <button class="btn btn-clock" id="clock-pulse-btn" title="向所有时钟源发送一个干净的 0→1→0 脉冲">⏱ 发送时钟脉冲</button>
+        <button class="btn btn-clock" id="clock-auto-btn" title="按时钟频率自动运行/暂停">▶ 自动时钟</button>
+        <label class="toggle-label" title="开启后，浮空 Z 输入按 TTL 器件近似高电平的倾向读取为 1（仅作教学对比，实际电路不可依赖悬空）">
+          <input type="checkbox" id="ttl-pullup-toggle">
+          <span>TTL 悬空近似高</span>
+        </label>
+      </div>
+
+      <div class="toolbar-group toolbar-right">
+        <button class="erc-pill healthy" id="erc-pill" title="查看电气规则检查详情">✔ 接线检查通过</button>
+        <button class="btn btn-verify" id="run-verify-btn" title="按课程实验标准自动验证电路功能">⚡ 功能自检</button>
+      </div>
+    </div>
+
+    <!-- 三栏工作区 -->
+    <main class="workspace" id="workspace">
+      <aside class="sidebar left-sidebar" id="left-sidebar">
+        <div class="side-tabs" role="tablist">
+          <button class="side-tab active" data-left-tab="guide" role="tab">实验向导</button>
+          <button class="side-tab" data-left-tab="palette" role="tab">元件库</button>
+          <button class="side-tab" data-left-tab="wiring" role="tab" id="wiring-tab-btn">实物接线单</button>
+        </div>
+        <div class="side-scroll" id="left-panel"></div>
+      </aside>
+
+      <section class="center-stage">
+        <div class="insights-bar" id="insights-bar" hidden></div>
+        <div class="context-banner" id="context-banner" hidden></div>
+        <div class="canvas-stage" id="canvas-stage">
+          <!-- 交互式 SVG 画布由 app.js 注入 -->
+        </div>
+        <div class="canvas-overlay-legend" aria-hidden="true">
+          <span><i class="dot dot-h"></i>高 1</span>
+          <span><i class="dot dot-l"></i>低 0</span>
+          <span><i class="dot dot-z"></i>浮空 Z</span>
+          <span><i class="dot dot-x"></i>不定 X</span>
+          <span class="legend-tip">滚轮缩放 · 拖空白平移 · 点引脚连线</span>
+        </div>
+        <div class="canvas-selection-actions" id="selection-actions" hidden></div>
+      </section>
+
+      <aside class="sidebar right-sidebar" id="right-sidebar">
+        <div class="side-tabs" role="tablist">
+          <button class="side-tab active" data-right-tab="diagnostics" role="tab" id="diag-tab-btn">诊断 <span class="count-badge" id="diag-count-badge">0</span></button>
+          <button class="side-tab" data-right-tab="pinout" role="tab">引脚速查</button>
+          <button class="side-tab" data-right-tab="inspector" role="tab">属性</button>
+        </div>
+        <div class="side-scroll" id="right-panel"></div>
+      </aside>
+    </main>
+
+    <footer class="statusbar">
+      <div class="status-left" id="status-hint">就绪</div>
+      <div class="status-right" id="status-stats"></div>
+    </footer>
+  </div>
+
+  <!-- 通用页面内 Modal 容器（不使用阻塞式 alert/confirm） -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal" id="modal-box" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <h3 id="modal-title">标题</h3>
+          <p id="modal-subtitle" class="modal-subtitle"></p>
+        </div>
+        <button class="icon-btn" id="modal-close-btn" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  <input type="file" id="import-file-input" accept=".json,application/json" hidden>
+
+  <script type="module" src="./src/ui/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "name": "logic-lab-studio",
+  "version": "1.0.0",
+  "description": "面向 74LS 数字逻辑实验的引脚级接线、实时仿真、ERC 排错、分步闯关与实验报告导出工作台（零第三方依赖）",
+  "type": "module",
+  "private": false,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "dev": "node scripts/serve.mjs",
+    "test": "node --test",
+    "test:e2e": "node scripts/e2e.mjs",
+    "assets": "node scripts/generate-assets.mjs",
+    "ci": "npm test && npm run test:e2e"
+  },
+  "keywords": [
+    "digital-logic",
+    "74ls",
+    "74ls283",
+    "74ls138",
+    "74ls74",
+    "74ls00",
+    "circuit-simulator",
+    "erc",
+    "digital-electronics",
+    "education"
+  ],
+  "author": "BELOVE-XBL",
+  "homepage": "https://github.com/BELOVE-XBL/logic-lab-studio"
+}

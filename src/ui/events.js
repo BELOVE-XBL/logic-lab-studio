@@ -376,46 +376,4 @@ function bindActionDelegation() {
         toast('已导出 CSV 真值表（带 UTF-8 BOM，可直接用 Excel 打开不乱码）', 'ok');
         break;
       }
-      /* 报告 Modal */
-      case 'report-tab': {
-        saveReportMetaFromInputs();
-        state.reportPreviewTab = el.dataset.tab;
-        buildReportContext();
-        renderReportModalBody();
-        break;
-      }
-      case 'report-refresh-preview': {
-        saveReportMetaFromInputs();
-        buildReportContext();
-        renderReportModalBody();
-        toast('报告预览已更新', 'ok');
-        break;
-      }
-      case 'download-report-html': {
-        saveReportMetaFromInputs();
-        const b = buildReportContext();
-        downloadText(`${b.filenameBase}.html`, b.html, 'text/html;charset=utf-8');
-        toast('已下载打印版 HTML：双击用浏览器打开，点击右上角按钮即可另存为 PDF', 'ok');
-        break;
-      }
-      case 'download-report-md': {
-        saveReportMetaFromInputs();
-        const b = buildReportContext();
-        downloadText(`${b.filenameBase}.md`, b.markdown, 'text/markdown;charset=utf-8');
-        toast('已下载 Markdown 实验报告', 'ok');
-        break;
-      }
-      case 'download-report-svg': {
-        const svg = renderExportSvg(state.circuit, state.simulation, { title: state.experiment?.title || state.circuit.title });
-        downloadText(`${bundleSvgFilename()}-电路图.svg`, svg, 'image/svg+xml;charset=utf-8');
-        toast('已导出高清矢量电路图 SVG（可无损放大插入 Word/PPT）', 'ok');
-        break;
-      }
-      case 'download-report-csv': {
-        saveReportMetaFromInputs();
-        buildReportContext();
-        downloadText(`${bundleSvgFilename()}-真值表.csv`, generateTruthTableCsv(state.reportTruth), 'text/csv;charset=utf-8');
-        toast('已导出真值表 CSV 文件', 'ok');
-        break;
-      }
       case 'download-projec

@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 746" width="960" height="746" role="img" aria-label="EXP-08 74LS74 二分频器（Q̄ 反馈到 D）">
+<defs>
+<pattern id="ll-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+<circle cx="1.5" cy="1.5" r="1.1" fill="#1c2c48"/>
+</pattern>
+</defs>
+<style>
+    text { font-family: "Inter", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif; user-select: none; }
+    .wire-x { animation: llFlow 0.8s linear infinite; }
+    .guide-dash { animation: llFlow 1.1s linear infinite; }
+    .pin-pulse { transform-box: fill-box; transform-origin: center; animation: llPulse 1.2s ease-in-out infinite; }
+    @keyframes llFlow { to { stroke-dashoffset: -28; } }
+    @keyframes llPulse { 0%,100% { opacity: 0.95; } 50% { opacity: 0.35; } }
+  .m{font-family:Consolas,'Microsoft YaHei',monospace}.mc{font-family:Consolas,monospace}.s32{stroke-width:3.2;stroke-linecap:round}.s35{stroke-width:3.5;stroke-linecap:round}.t6{font-size:11.5px;font-weight:600}.t7{font-size:11.5px;font-weight:700}</style>
+<rect width="960" height="746" rx="16" fill="#0b1426"/>
+<rect width="960" height="92" rx="16" fill="#101b31"/>
+<line x1="0" y1="92" x2="960" y2="92" stroke="#1e3a5f" stroke-width="1.5"/>
+<circle cx="34" cy="35" r="9" fill="#22d3ee"/>
+<circle cx="34" cy="35" r="15" fill="none" stroke="#22d3ee" stroke-opacity="0.35" stroke-width="2"/>
+<text x="58" y="41" font-size="22" font-weight="800" fill="#f8fafc">EXP-08 74LS74 二分频器（Q̄ 反馈到 D）</text>
+<text x="58" y="68" font-size="12.5" fill="#94a3b8">DIP 顶视图 · 8 个元件 / 13 根导线 · 全部实验教学步骤与数据手册引脚定义一致</text>
+<g transform="translate(77,100)">
+<rect x="-492" y="-500" width="1790" height="1554" fill="url(#ll-grid)"/>
+<g><g class="wire-item" data-wire-id="clock-divider_w_1" opacity="0.85"><path d="M 440 70 L 440 86 Q 440 96 450 96 L 542 96 Q 552 96 552 106 L 552 156 Q 552 166 542 166 L 526 166" fill="none" stroke="#f43f5e" stroke-width="2.3" stroke-linecap="round"/></g><g class="wire-item" data-wire-id="clock-divider_w_2" opacity="0.85"><path d="M 420 480 C 420 404.2, 238.2 334, 314 334" fill="none" stroke="#38bdf8" stroke-width="2.3" stroke-linecap="round"/></g><g class="wire-item" data-wire-id="clock-divider_w_3" opacity="0.85"><path d="M 440 70 L 440 86 Q 440 96 430 96 L 298 96 Q 288 96 288 106 L 288 240 Q 288 250 298 250 L 314 250" fill="none" stroke="#f43f5e" stroke-width="2.3" stroke-linecap="round"/></g><g class="wire-item" data-wire-id="clock-divider_w_4" opacity="1"><path d="M 158 140 C 224.4 140, 247.6 166, 314 166" fill="none" stroke="#f43f5e" stroke-width="3.1" stroke-linecap="round"/></g><g class="wire-item" data-wire-id="clock-divider_w_5" opacity="1"><path d="M 164 280 C 231.5 280, 246.5 222, 314 222" fill="none" stroke="#38bdf8" stroke-width="3.1" stroke-linecap="round"/></g><g class="wire-item" data-wire-id="clock-divider_w_6" opacity="1"><path d="M 314 306 C 267 306, 267 194, 314 194" fill="none" stroke="#f43f5e" stroke-width="3.1" stroke-linecap="round"/></g><g class="wire-item" data-wire-id="clock-divider_w_7" opacity="1"><path d="M 314 278 L 298 278 Q 288 278 288 268 L 288 100 Q 288 90 298 90 L 600 90 Q 610 90 610 100 L 610 180 Q 610 190 620 190 L 636 190" fill="none" stroke="#38bdf8" stroke-width="3.1" stroke-linecap="round"/></g><g class="wire-item" data-wire-id="clock-divider_w_8" opacity="1"><path d="M 314 306 L 298 306 Q 288 306 288 316 L 288 360 Q 288 370 298 370 L 600 370 Q 610 370 610 360 L 610 300 Q 610 290 620 290 L 636 290" fill="none" stroke="#f43f5e" stroke-width="3.1" stroke-linecap="round"/></g><g class="wire-item" data-wire-id="clock-divider_w_9" opacity="1"><path d="M 164 280 L 180 280 Q 190 280 190 290 L 190 380 Q 190 390 200 390 L 636 390" fill="none" stroke="#38bdf8" stroke-width="3.1" stroke-linecap="round"/></g><g class="wire-item" data-wire-id="clock-divider_w_10" opacity="0.85"><path d="M 440 70 L 440 86 Q 440 96 450 96 L 542 96 Q 552 96 552 106 L 552 268 Q 552 278 542 278 L 526 278" fill="none" stroke="#f43f5e" stroke-width="2.3" stroke-linecap="round"/></g><g class="wire-item" data-wire-id="clock-divider_w_11" opacity="0.85"><path d="M 440 70 L 440 86 Q 440 96 450 96 L 542 96 Q 552 96 552 106 L 552 184 Q 552 194 542 194 L 526 194" fill="none" stroke="#f43f5e" stroke-width="2.3" stroke-linecap="round"/></g><g class="wire-item" data-wire-id="clock-divider_w_12" opacity="0.85"><path d="M 420 480 L 420 464 Q 420 454 430 454 L 542 454 Q 552 454 552 444 L 552 260 Q 552 250 542 250 L 526 250" fill="none" stroke="#38bdf8" stroke-width="2.3" stroke-linecap="round"/></g><g class="wire-item" data-wire-id="clock-divider_w_13" opacity="0.85"><path d="M 420 480 L 420 464 Q 420 454 430 454 L 542 454 Q 552 454 552 444 L 552 232 Q 552 222 542 222 L 526 222" fill="none" stroke="#38bdf8" stroke-width="2.3" stroke-linecap="round"/></g></g><g>
+<g transform="translate(440,30)">
+<circle cx="0" cy="-6" r="14" fill="#3f1522" stroke="#f43f5e" stroke-width="2"/>
+<text x="0" y="-1" text-anchor="middle" font-size="15" font-weight="800" fill="#fda4af">+</text>
+<text x="0" y="-25" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fb7185">+5V</text>
+<line x1="0" y1="14" x2="0" y2="40" stroke="#f43f5e" stroke-width="3" stroke-linecap="round"/>
+</g>
+<g transform="translate(420,520)">
+<line class="s35" x1="-19" y1="-12" x2="19" y2="-12" stroke="#38bdf8"/>
+<line x1="-12" y1="-4" x2="12" y2="-4" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+<line x1="-5" y1="4" x2="5" y2="4" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+<text x="0" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#60a5fa">GND</text>
+<line x1="0" y1="-12" x2="0" y2="-40" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+</g>
+<g transform="translate(420,250)">
+<rect x="-84" y="-106" width="168" height="212" rx="9" fill="#1d2a44" stroke="#475569" stroke-width="2"/>
+<rect x="-78" y="-100" width="156" height="200" rx="6" fill="none" stroke="#2d3d5e" stroke-width="1"/>
+<circle cx="0" cy="-106" r="10" fill="#0b1426" stroke="#475569" stroke-width="1.5"/>
+<circle cx="-71" cy="-92" r="2.8" fill="#64748b"/>
+<text x="0" y="-123" text-anchor="middle" font-size="11" fill="#94a3b8" paint-order="stroke" stroke="#0b1426" stroke-width="4">双 D 触发器</text>
+<text class="mc" x="0" y="-5" text-anchor="middle" font-size="16" font-weight="800" fill="#f8fafc" letter-spacing="0.2">74LS74</text>
+<rect x="-25" y="8" width="50" height="21" rx="10.5" fill="#0e7490" fill-opacity="0.22" stroke="#22d3ee" stroke-width="1" stroke-opacity="0.55"/>
+<text class="t7" x="0" y="23" text-anchor="middle" fill="#67e8f9">U1</text>
+<g class="dip-pin-visual">
+<line class="s32" x1="-84" y1="-84" x2="-106" y2="-84" stroke="#f43f5e"/>
+<text class="mc" x="-101" y="-93" text-anchor="middle" font-size="9.5" fill="#93c5fd" font-weight="600">1</text>
+<circle cx="-79" cy="-84" r="3" fill="#38bdf8"/>
+<text class="m t6" x="-70" y="-80" text-anchor="start" fill="#e2e8f0">1CLR</text>
+<line x1="-70" y1="-94.5" x2="-40.8" y2="-94.5" stroke="#e2e8f0" stroke-width="1.1"/>
+</g>
+<g class="dip-pin-visual">
+<line class="s32" x1="-84" y1="-56" x2="-106" y2="-56" stroke="#f43f5e"/>
+<text class="mc" x="-101" y="-65" text-anchor="middle" font-size="9.5" fill="#93c5fd" font-weight="600">2</text>
+<circle cx="-79" cy="-56" r="3" fill="#38bdf8"/>
+<text class="m t6" x="-70" y="-52" text-anchor="start" fill="#e2e8f0">1D</text>
+</g>
+<g class="dip-pin-visual">
+<line class="s32" x1="-84" y1="-28" x2="-106" y2="-28" stroke="#38bdf8"/>
+<text class="mc" x="-101" y="-37" text-anchor="middle" font-size="9.5" fill="#93c5fd" font-weight="600">3</text>
+<circle cx="-79" cy="-28" r="3" fill="#38bdf8"/>
+<text class="m t6" x="-70" y="-24" text-anchor="start" fill="#e2e8f0">1CLK</text>
+</g>
+<g class="dip-pin-visual">
+<line class="s32" x1="-84" y1="0" x2="-106" y2="0" stroke="#f43f5e"/>
+<text class="mc" x="-101" y="-9" text-anchor="middle" font-size="9.5" fill="#93c5fd" font-weight="600">4</text>
+<circle cx="-79" cy="0" r="3" fill="#38bdf8"/>
+<text class="m t6" x="-70" y="4" text-anchor="start" fill="#e2e8f0">1PRE</text>
+<line x1="-70" y1="-10.5" x2="-40.8" y2="-10.5" stroke="#e2e8f0" stroke-width="1.1"/>
+</g>
+<g class="dip-pin-visual">
+<line class="s32" x1="-84" y1="28" x2="-106" y2="28" stroke="#38bdf8"/>
+<text class="mc" x="-101" y="19" text-anchor="middle" font-size="9.5" fill="#93c5fd" font-weight="600">5</text>
+<circle cx="-79" cy="28" r="3" fill="#38bdf8"/>
+<text class="m t6" x="-70" y="32" text-anchor="start" fill="#e2e8f0">1Q</text>
+</g>
+<g class="dip-pin-visual">
+<line class="s32" x1="-84" y1="56" x2="-106" y2="56" stroke="#f43f5e"/>
+<text class="mc" x="-101" y="47" text-anchor="middle" font-size="9.5" fill="#93c5fd" font-weight="600">6</text>
+<circle cx="-79" cy="56" r="3" fill="#38bdf8"/>
+<text class="m t6" x="-70" y="60" text-anchor="start" fill="#e2e8f0">1Q̄</text>
+</g>
+<g class="dip-pin-visual">
+<line class="s32" x1="-84" y1="84" x2="-106" y2="84" stroke="#38bdf8"/>
+<text class="mc" x="-101" y="75" text-anchor="middle" font-size="9.5" fill="#93c5fd" font-weight="600">7</text>
+<text class="m t7" x="-70" y="88" text-anchor="start" fill="#60a5fa">GND</text>
+</g>
+<g class="dip-pin-visual">
+<line class="s32" x1="84" y1="-84" x2="106" y2="-84" stroke="#f43f5e"/>
+<text class="mc" x="101" y="-93" text-anchor="middle" font-size="9.5" fill="#93c5fd" font-weight="600">14</text>
+<text class="m t7" x="70" y="-80" text-anchor="end" fill="#f87171">VCC</text>
+</g>
+<g class="dip-pin-visual">
+<line class="s32" x1="84" y1="-56" x2="106" y2="-56" stroke="#f43f5e"/>
+<text class="mc" x="101" y="-65" text-anchor="middle" font-size="9.5" fill="#93c5fd" font-weight="600">13</text>
+<circle cx="79" cy="-56" r="3" fill="#34d399"/>
+<text class="m t6" x="70" y="-52" text-anchor="end" fill="#e2e8f0">2CLR</text>
+<line x1="40.8" y1="-66.5" x2="70" y2="-66.5" stroke="#e2e8f0" stroke-width="1.1"/>
+</g>
+<g class="dip-pin-visual">
+<line class="s32" x1="84" y1="-28" x2="106" y2="-28" stroke="#38bdf8"/>
+<text class="mc" x="101" y="-37" text-anchor="middle" font-size="9.5" fill="#93c5fd" font-weight="600">12</text>
+<circle cx="79" cy="-28" r="3" fill="#34d399"/>
+<text class="m t6" x="70" y="-24" text-anchor="end" fill="#e2e8f0">2D</text>
+</g>
+<g class="dip-pin-visual">
+<line class="s32" x1="84" y1="0" x2="106" y2="0" stroke="#38bdf8"/>
+<text class="mc" x="101" y="-9" text-anchor="middle" font-size="9.5" fill="#93c5fd" font-weight="600">11</text>
+<circle cx="79" cy="0" r="3" fill="#34d399"/>
+<text class="m t6" x="70" y="4" text-anchor="end" fill="#e2e8f0">2CLK</text>
+</g>
+<g class="dip-pin-visual">
+<line class="s32" x1="84" y1="28" x2="106" y2="28" stroke="#f43f5e"/>
+<text class="mc" x="101" y="19" text-anchor="middle" font-size="9.5" fill="#93c5fd" font-weight="600">10</text>
+<circle cx="79" cy="28" r="3" fill="#34d399"/>
+<text class="m t6" x="70" y="32" text-anchor="end" fill="#e2e8f0">2PRE</text>
+<line x1="40.8" y1="17.5" x2="70" y2="17.5" stroke="#e2e8f0" stroke-width="1.1"/>
+</g>
+<g class="dip-pin-visual">
+<line class="s32" x1="84" y1="56" x2="106" y2="56" stroke="#f59e0b"/>
+<text class="mc" x="101" y="47" text-anchor="middle" font-size="9.5" fill="#93c5fd" font-weight="600">9</text>
+<circle cx="79" cy="56" r="3" fill="#34d399"/>
+<text class="m t6" x="70" y="60" text-anchor="end" fill="#e2e8f0">2Q</text>
+</g>
+<g class="dip-pin-visual">
+<line class="s32" x1="84" y1="84" x2="106" y2="84" stroke="#f59e0b"/>
+<text class="mc" x="101" y="75" text-anchor="middle" font-size="9.5" fill="#93c5fd" font-weight="600">8</text>
+<circle cx="79" cy="84" r="3" fill="#34d399"/>
+<text class="m t6" x="70" y="88" text-anchor="end" fill="#e2e8f0">2Q̄</text>
+</g>
+</g>
+<g transform="translate(90,140)">
+<rect x="-52" y="-32" width="104" height="64" rx="12" fill="#16233c" stroke="#3b4f73" stroke-width="1.5"/>
+<text class="t7" x="0" y="-13" text-anchor="middle" fill="#dbeafe">CLR̅(复位)</text>
+<rect x="-26" y="-5" width="38" height="24" rx="6" fill="#0a1222" stroke="#334155"/>
+<rect x="4" y="-3" width="20" height="20" rx="5" fill="#f43f5e"/>
+<text class="mc" x="26" y="12" text-anchor="middle" font-size="14" font-weight="800" fill="#f43f5e">1</text>
+<polygon points="62,0 56,-4 56,4" fill="#f43f5e"/>
+<line class="s35" x1="52" y1="0" x2="68" y2="0" stroke="#f43f5e"/><text x="68" y="-12" text-anchor="middle" font-size="9" font-family="monospace" fill="#cbd5e1">1</text>
+</g>
+<g transform="translate(90,280)">
+<rect x="-58" y="-34" width="116" height="68" rx="12" fill="#16233c" stroke="#3b4f73" stroke-width="1.5"/>
+<text x="0" y="-14" text-anchor="middle" font-size="12" font-weight="700" fill="#dbeafe">CLK</text>
+<polyline points="-40,6 -32,6 -32,-6 -22,-6 -22,6 -12,6 -12,-6 -2,-6 -2,6 8,6 8,-6 18,-6 18,6 28,6" fill="none" stroke="#38bdf8" stroke-width="2"/>
+<text x="0" y="24" text-anchor="middle" font-size="9.5" fill="#94a3b8">2 Hz · 点击翻转</text>
+<line class="s35" x1="58" y1="0" x2="74" y2="0" stroke="#38bdf8"/><text x="74" y="-12" text-anchor="middle" font-size="9" font-family="monospace" fill="#cbd5e1">0</text>
+</g>
+<g transform="translate(700,190)">
+<circle cx="-20" cy="0" r="17" fill="#26334d" stroke="#475569" stroke-width="2"/>
+<text x="8" y="-2" text-anchor="start" font-size="12" font-weight="700" fill="#e2e8f0">Q(分频输出)</text>
+<text class="mc" x="8" y="13" text-anchor="start" font-size="10" fill="#38bdf8" font-weight="700">引脚 L (0)</text>
+<line class="s35" x1="-38" y1="0" x2="-64" y2="0" stroke="#38bdf8"/><text x="-64" y="-12" text-anchor="middle" font-size="9" font-family="monospace" fill="#cbd5e1">0</text>
+</g>
+<g transform="translate(700,290)">
+<circle cx="-20" cy="0" r="25" fill="#f43f5e" opacity="0.22"/>
+<circle cx="-20" cy="0" r="17" fill="#fb4d6d" stroke="#fda4af" stroke-width="2"/>
+<text x="8" y="-2" text-anchor="start" font-size="12" font-weight="700" fill="#e2e8f0">Q̅</text>
+<text class="mc" x="8" y="13" text-anchor="start" font-size="10" fill="#f43f5e" font-weight="700">引脚 H (1)</text>
+<line class="s35" x1="-38" y1="0" x2="-64" y2="0" stroke="#f43f5e"/><text x="-64" y="-12" text-anchor="middle" font-size="9" font-family="monospace" fill="#cbd5e1">1</text>
+</g>
+<g transform="translate(700,390)">
+<circle cx="-20" cy="0" r="17" fill="#26334d" stroke="#475569" stroke-width="2"/>
+<text x="8" y="-2" text-anchor="start" font-size="12" font-weight="700" fill="#e2e8f0">CLK 监视</text>
+<text class="mc" x="8" y="13" text-anchor="start" font-size="10" fill="#38bdf8" font-weight="700">引脚 L (0)</text>
+<line class="s35" x1="-38" y1="0" x2="-64" y2="0" stroke="#38bdf8"/><text x="-64" y="-12" text-anchor="middle" font-size="9" font-family="monospace" fill="#cbd5e1">0</text>
+</g></g><g><circle cx="440" cy="70" r="5.2" fill="#f43f5e" stroke="#0b1426" stroke-width="1.6"/><circle cx="420" cy="480" r="5.2" fill="#38bdf8" stroke="#0b1426" stroke-width="1.6"/><circle cx="314" cy="166" r="5.2" fill="#f43f5e" stroke="#0b1426" stroke-width="1.6"/><circle cx="314" cy="194" r="5.2" fill="#f43f5e" stroke="#0b1426" stroke-width="1.6"/><circle cx="314" cy="222" r="5.2" fill="#38bdf8" stroke="#0b1426" stroke-width="1.6"/><circle cx="314" cy="250" r="5.2" fill="#f43f5e" stroke="#0b1426" stroke-width="1.6"/><circle cx="314" cy="278" r="5.2" fill="#38bdf8" stroke="#0b1426" stroke-width="1.6"/><circle cx="314" cy="306" r="5.2" fill="#f43f5e" stroke="#0b1426" stroke-width="1.6"/><circle cx="314" cy="334" r="5.2" fill="#38bdf8" stroke="#0b1426" stroke-width="1.6"/><circle cx="526" cy="166" r="5.2" fill="#f43f5e" stroke="#0b1426" stroke-width="1.6"/><circle cx="526" cy="194" r="5.2" fill="#f43f5e" stroke="#0b1426" stroke-width="1.6"/><circle cx="526" cy="222" r="5.2" fill="#38bdf8" stroke="#0b1426" stroke-width="1.6"/><circle cx="526" cy="250" r="5.2" fill="#38bdf8" stroke="#0b1426" stroke-width="1.6"/><circle cx="526" cy="278" r="5.2" fill="#f43f5e" stroke="#0b1426" stroke-width="1.6"/><circle cx="526" cy="306" r="5.2" fill="#f59e0b" stroke="#0b1426" stroke-width="1.6"/><circle cx="526" cy="334" r="5.2" fill="#f59e0b" stroke="#0b1426" stroke-width="1.6"/><circle cx="158" cy="140" r="5.2" fill="#f43f5e" stroke="#0b1426" stroke-width="1.6"/><circle cx="164" cy="280" r="5.2" fill="#38bdf8" stroke="#0b1426" stroke-width="1.6"/><circle cx="636" cy="190" r="5.2" fill="#38bdf8" stroke="#0b1426" stroke-width="1.6"/><circle cx="636" cy="290" r="5.2" fill="#f43f5e" stroke="#0b1426" stroke-width="1.6"/><circle cx="636" cy="390" r="5.2" fill="#38bdf8" stroke="#0b1426" stroke-width="1.6"/></g>
+</g>
+<line x1="0" y1="682" x2="960" y2="682" stroke="#1e293b" stroke-width="1"/>
+<g transform="translate(32,722)" font-size="12" fill="#cbd5e1">
+<line class="s35" x1="0" y1="-4" x2="26" y2="-4" stroke="#f43f5e"/>
+<text x="32" y="0">高电平 1 (H)</text>
+<line class="s35" x1="116" y1="-4" x2="142" y2="-4" stroke="#38bdf8"/>
+<text x="148" y="0">低电平 0 (L)</text>
+<line x1="232" y1="-4" x2="258" y2="-4" stroke="#64748b" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="264" y="0">浮空 Z</text>
+<line x1="326" y1="-4" x2="352" y2="-4" stroke="#f59e0b" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="358" y="0">不确定 / 冲突 X</text>
+<circle cx="512" cy="-4" r="4" fill="#38bdf8"/><circle cx="524" cy="-4" r="4" fill="#34d399"/>
+<text x="534" y="0">引脚旁彩点 = 同一内部逻辑门</text>
+</g>
+<text class="t6" x="932" y="722" text-anchor="end" fill="#64748b">LogicLab Studio · 74LS 数字逻辑工作台</text>
+</svg>

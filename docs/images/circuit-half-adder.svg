@@ -1,0 +1,295 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 822" width="960" height="822" role="img" aria-label="EXP-02 半加器设计（异或门 + 与门）">
+<defs>
+<pattern id="ll-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+<circle cx="1.5" cy="1.5" r="1.1" fill="#1c2c48"/>
+</pattern>
+</defs>
+<style>
+    text { font-family: "Inter", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif; user-select: none; }
+    .wire-x { animation: llFlow 0.8s linear infinite; }
+    .guide-dash { animation: llFlow 1.1s linear infinite; }
+    .pin-pulse { transform-box: fill-box; transform-origin: center; animation: llPulse 1.2s ease-in-out infinite; }
+    @keyframes llFlow { to { stroke-dashoffset: -28; } }
+    @keyframes llPulse { 0%,100% { opacity: 0.95; } 50% { opacity: 0.35; } }
+  .m{font-family:Consolas,'Microsoft YaHei',monospace}.mc{font-family:Consolas,monospace}.s32{stroke-width:3.2;stroke-linecap:round}.s35{stroke-width:3.5;stroke-linecap:round}.t6{font-size:11.5px;font-weight:600}.t7{font-size:11.5px;font-weight:700}</style>
+<rect width="960" height="822" rx="16" fill="#0b1426"/>
+<rect width="960" height="92" rx="16" fill="#101b31"/>
+<line x1="0" y1="92" x2="960" y2="92" stroke="#1e3a5f" stroke-width="1.5"/>
+<circle cx="34" cy="35" r="9" fill="#22d3ee"/>
+<circle cx="34" cy="35" r="15" fill="none" stroke="#22d3ee" stroke-opacity="0.35" stroke-width="2"/>
+<text x="58" y="41" font-size="22" font-weight="800" fill="#f8fafc">EXP-02 半加器设计（异或门 + 与门）</text>
+<text x="58" y="68" font-size="12.5" fill="#94a3b8">DIP 顶视图 · 12 个元件 / 22 根导线 · 全部实验教学步骤与数据手册引脚定义一致</text>
+<g transform="translate(123,110)">
+<rect x="-508" y="-510" width="1730" height="1630" fill="url(#ll-grid)"/>
+<g><g class="wire-item" data-wire-id="half-adder_w_1" opacity="0.85"><path d="M 500 60 L 500 76 Q 500 86 510 86 L 547.5 86 Q 552 86 552 90.5 L 552 91.5 Q 552 96 547.5 96 L 526 96" fill="none" stroke="#f43f5e" stroke-width="2.3" stroke-linecap="round"/></g><g class="wire-item" data-wire-id="half-adder_w_2" opacity="0.85"><path d="M 260 80 L 260 64 Q 260 54 270 54 L 296 54 Q 306 54 306 64 L 306 260.4 Q 306 264 309.6 264 L 314 264" fill="none" stroke="#38bdf8" stroke-width="2.3" stroke-linecap="round"/></g><g class="wire-item" data-wire-id="half-adder_w_3" opacity="0.85"><path d="M 500 360 L 500 376 Q 500 386 510 386 L 547.5 386 Q 552 386 552 390.5 L 552 391.5 Q 552 396 547.5 396 L 526 396" fill="none" stroke="#f43f5e" stroke-width="2.3" stroke-linecap="round"/></g><g class="wire-item" data-wire-id="half-adder_w_4" opacity="0.85"><path d="M 260 370 L 260 354 Q 260 344 270 344 L 296 344 Q 306 344 306 354 L 306 560.4 Q 306 564 309.6 564 L 314 564" fill="none" stroke="#38bdf8" stroke-width="2.3" stroke-linecap="round"/></g><g class="wire-item" data-wire-id="half-adder_w_5" opacity="1"><path d="M 168 200 L 184 200 Q 194 200 194 190 L 194 106 Q 194 96 204 96 L 314 96" fill="none" stroke="#f43f5e" stroke-width="3.1" stroke-linecap="round"/></g><g class="wire-item" data-wire-id="half-adder_w_6" opacity="1"><path d="M 168 300 L 278 300 Q 288 300 288 290 L 288 134 Q 288 124 298 124 L 314 124" fill="none" stroke="#f43f5e" stroke-width="3.1" stroke-linecap="round"/></g><g class="wire-item" data-wire-id="half-adder_w_7" opacity="1"><path d="M 314 152 L 190 152 Q 180 152 180 142 L 180 60 Q 180 50 170 50 L 154 50" fill="none" stroke="#38bdf8" stroke-width="3.1" stroke-linecap="round"/></g><g class="wire-item" data-wire-id="half-adder_w_8" opacity="1"><path d="M 168 200 L 278 200 Q 288 200 288 210 L 288 386 Q 288 396 298 396 L 314 396" fill="none" stroke="#f43f5e" stroke-width="3.1" stroke-linecap="round"/></g><g class="wire-item" data-wire-id="half-adder_w_9" opacity="1"><path d="M 168 300 L 278 300 Q 288 300 288 310 L 288 414 Q 288 424 298 424 L 314 424" fill="none" stroke="#f43f5e" stroke-width="3.1" stroke-linecap="round"/></g><g class="wire-item" data-wire-id="half-adder_w_10" opacity="1"><path d="M 314 452 L 298 452 Q 288 452 288 462 L 288 476 Q 288 486 278 486 L 10 486 Q 0 486 0 476 L 0 450 Q 0 440 10 440 L 26 440" fill="none" stroke="#f43f5e" stroke-width="3.1" stroke-linecap="round"/></g><g class="wire-item" data-wire-id="half-adder_w_11" opacity="0.85"><path d="M 680 130 L 680 114 Q 680 104 670 104 L 556 104 Q 546 104 546 114 L 546 170 Q 546 180 536 180 L 314 180" fill="none" stroke="#38bdf8" stroke-width="2.3" stroke-linecap="round"/></g><g class="wire-item" data-wire-id="half-adder_w_12" opacity="0.85"><path d="M 680 130 L 680 114 Q 680 104 670 104 L 556 104 Q 546 104 546 114 L 546 198 Q 546 208 536 208 L 314 208" fill="none" stroke="#38bdf8" stroke-width="2.3" stroke-linecap="round"/></g><g class="wire-item" data-wire-id="half-adder_w_13" opacity="0.85"><path d="M 680 130 C 680 51.5, 604.5 236, 526 236" fill="none" stroke="#38bdf8" stroke-width="2.3" stroke-linecap="round"/></g><g class="wire-item" data-wire-id="half-adder_w_14" opacity="0.85"><path d="M 680 130 C 680 57.5, 598.5 208, 526 208" fill="none" stroke="#38bdf8" stroke-width="2.3" stroke-linecap="round"/></g><g class="wire-item" data-wire-id="half-adder_w_15" opacity="0.85"><path d="M 680 130 C 680 64.7, 591.3 152, 526 152" fill="none" stroke="#38bdf8" stroke-width="2.3" stroke-linecap="round"/></g><g class="wire-item" data-wire-id="half-adder_w_16" opacity="0.85"><path d="M 680 130 C 680 65.3, 590.7 124, 526 124" fill="none" stroke="#38bdf8" stroke-width="2.3" stroke-linecap="round"/></g><g class="wire-item" data-wire-id="half-adder_w_17" opacity="0.85"><path d="M 680 430 L 680 414 Q 680 404 670 404 L 556 404 Q 546 404 546 414 L 546 470 Q 546 480 536 480 L 314 480" fill="none" stroke="#38bdf8" stroke-width="2.3" stroke-linecap="round"/></g><g class="wire-item" data-wire-id="half-adder_w_18" opacity="0.85"><path d="M 680 430 L 680 414 Q 680 404 670 404 L 556 404 Q 546 404 546 414 L 546 498 Q 546 508 536 508 L 314 508" fill="none" stroke="#38bdf8" stroke-width="2.3" stroke-linecap="round"/></g><g class="wire-item" data-wire-id="half-adder_w_19" opacity="0.85"><path d="M 680 430 C 680 351.5, 604.5 536, 526 536" fill="none" stroke="#38bdf8" stroke-width="2.3" stroke-linecap="round"/></g><g class="wire-item" data-wire-id="half-adder_w_20" opacity="0.85"><path d="M 680 430 C 680 357.5, 598.5 508, 526 508" fill="none" stroke="#38bdf8" stroke-width="2.3" stroke-linecap="round"/></g><g class="wire-item" data-wire-id="half-adder_w_21" opacity="0.85"><path d="M 680 430 C 680 364.7, 591.3 452, 526 452" fill="none" stroke="#38bdf8" stroke-width="2.3" stroke-linecap="round"/></g><g class="wire-item" data-wire-id="half-adder_w_22" opacity="0.85"><path d="M 680 430 C 680 365.3, 590.7 424, 526 424" fill="none" stroke="#38bdf8" stroke-width="2.3" stroke-linecap="round"/></g></g><g>
+<g transform="translate(500,20)">
+<circle cx="0" cy="-6" r="14" fill="#3f1522" stroke="#f43f5e" stroke-width="2"/>
+<text x="0" y="-1" text-anchor="middle" font-size="15" font-weight="800" fill="#fda4af">+</text>
+<text x="0" y="-25" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fb7185">+5V</text>
+<line x1="0" y1="14" x2="0" y2="40" stroke="#f43f5e" stroke-width="3" stroke-linecap="round"/>
+</g>
+<g transform="translate(500,320)">
+<circle cx="0" cy="-6" r="14" fill="#3f1522" stroke="#f43f5e" stroke-width="2"/>
+<text x="0" y="-1" text-anchor="middle" font-size="15" font-weight="800" fill="#fda4af">+</text>
+<text x="0" y="-25" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fb7185">+5V</text>
+<line x1="0" y1="14" x2="0" y2="40" stroke="#f43f5e" stroke-width="3" stroke-linecap="round"/>
+</g>
+<g transform="translate(260,120)">
+<line class="s35" x1="-19" y1="-12" x2="19" y2="-12" stroke="#38bdf8"/>
+<line x1="-12" y1="-4" x2="12" y2="-4" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+<line x1="-5" y1="4" x2="5" y2="4" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+<text x="0" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#60a5fa">GND</text>
+<line x1="0" y1="-12" x2="0" y2="-40" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+</g>
+<g transform="translate(260,410)">
+<line class="s35" x1="-19" y1="-12" x2="19" y2="-12" stroke="#38bdf8"/>
+<line x1="-12" y1="-4" x2="12" y2="-4" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+<line x1="-5" y1="4" x2="5" y2="4" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+<text x="0" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#60a5fa">GND</text>
+<line x1="0" y1="-12" x2="0" y2="-40" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+</g>
+<g transform="translate(680,170)">
+<line class="s35" x1="-19" y1="-12" x2="19" y2="-12" stroke="#38bdf8"/>
+<line x1="-12" y1="-4" x2="12" y2="-4" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+<line x1="-5" y1="4" x2="5" y2="4" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+<text x="0" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#60a5fa">GND</text>
+<line x1="0" y1="-12" x2="0" y2="-40" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+</g>
+<g transform="translate(680,470)">
+<line class="s35" x1="-19" y1="-12" x2="19" y2="-12" stroke="#38bdf8"/>
+<line x1="-12" y1="-4" x2="12" y2="-4" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+<line x1="-5" y1="4" x2="5" y2="4" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+<text x="0" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#60a5fa">GND</text>
+<line x1="0" y1="-12" x2="0" y2="-40" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+</g>
+<g transform="translate(90,50)">
+<circle cx="20" cy="0" r="17" fill="#26334d" stroke="#475569" stroke-width="2"/>
+<text x="-8" y="-2" text-anchor="end" font-size="12" font-weight="700" fill="#e2e8f0">S（和）</text>
+<text class="mc" x="-8" y="13" text-anchor="end" font-size="10" fill="#38bdf8" font-weight="700">引脚 L (0)</text>
+<line class="s35" x1="38" y1="0" x2="64" y2="0" stroke="#38bdf8"/><text x="64" y="-12" text-anchor="middle" font-size="9" font-family="monospace" fill="#cbd5e1">0</text>
+</g>
+<g transform="translate(100,200)">
+<rect x="-52" y="-32" width="104" height="64" rx="12" fill="#16233c" stroke="#3b4f73" stroke-width="1.5"/>
+<text class="t7" x="0" y="-13" text-anchor="middle" fill="#dbeafe">A</text>
+<rect x="-26" y="-5" width="38" height="24" rx="6" fill="#0a1222" stroke="#334155"/>
+<rect x="4" y="-3" width="20" height="20" rx="5" fill="#f43f5e"/>
+<text class="mc" x="26" y="12" text-anchor="middle" font-size="14" font-weight="800" fill="#f43f5e">1</text>
+<polygon points="62,0 56,-4 56,4" fill="#f43f5e"/>
+<line class="s35" x1="52" y1="0" x2="68" y2="0" stroke="#f43f5e"/><text x="68" y="-12" text-anchor="middle" font-size="9" font-family="monospace" fill="#cbd5e1">1</text>
+</g>
+<g transform="translate(100,300)">
+<rect x="-52" y="-32" width="104" height="64" rx="12" fill="#16233c" stroke="#3b4f73" stroke-width="1.5"/>
+<text class="t7" x="0" y="-13" text-anchor="middle" fill="#dbeafe">B</text>
+<rect x="-26" y="-5" width="38" height="24" rx="6" fill="#0a1222" stroke="#334155"/>
+<rect x="4" y="-3" width="20" height="20" rx="5" fill="#f43f5e"/>
+<text class="mc" x="26" y="12" text-anchor="middle" font-size="14" font-weight="800" fill="#f43f5e">1</text>
+<polygon points="62,0 56,-4 56,4" fill="#f43f5e"/>
+<line class="s35" x1="52" y1="0" x2="68" y2="0" stroke="#f43f5e"/><text x="68" y="-12" text-anchor="middle" font-size="9" font-family="monospace" fill="#cbd5e1">1</text>
+</g>
+<g transform="translate(90,440)">
+<circle cx="-20" cy="0" r="25" fill="#f43f5e" opacity="0.22"/>
+<circle cx="-20" cy="0" r="17" fill="#fb4d6d" stroke="#fda4af" stroke-width="2"/>
+<text x="8" y="-2" text-anchor="start" font-size="12" font-weight="700" fill="#e2e8f0">C（进位）</text>
+<text class="mc" x="8" y="13" text-anchor="start" font-size="10" fill="#f43f5e" font-weight="700">引脚 H (1)</text>
+<line class="s35" x1="-38" y1="0" x2="-64" y2="0" stroke="#f43f5e"/><text x="-64" y="-12" text-anchor="middle" font-size="9" font-family="monospace" fill="#cbd5e1">1</text>
+</g>
+<g transform="translate(420,180)">
+<rect x="-84" y="-106" width="168" height="212" rx="9" fill="#1d2a44" stroke="#475569" stroke-width="2"/>
+<rect x="-78" y="-100" width="156" height="200" rx="6" fill="none" stroke="#2d3d5e" stroke-width="1"/>
+<circle cx="0" cy="-106" r="10" fill="#0b1426" stroke="#475569" stroke-width="1.5"/>
+<circle cx="-71" cy="-92" r="2.8" fill="#64748b"/>
+<text x="0" y="-123" text-anchor="middle" font-size="11" fill="#94a3b8" paint-order="stroke" stroke="#0b1426" stroke-width="4">四 2 输入异或门</text>
+<text class="mc" x="0" y="-5" text-anchor="middle" font-size="16" font-weight="800" fill="#f8fafc" letter-spacing="0.2">74LS86</text>
+<rect x="-25" y="8" width="50" height="21" rx="10.5" fill="#0e7490" fill-opacity="0.22" stroke="#22d3ee" stroke-width="1" stroke-opacity="0.55"/>
+<text class="t7" x="0" y="23" text-anchor="middle" fill="#67e8f9">U1</text>
+<g class="dip-pin-visual">
+<line class="s32" x1="-84" y1="-84" x2="-106" y2="-84" stroke="#f43f5e"/>
+<text class="mc" x="-101" y="-93" text-anchor="middle" font-size="9.5" fill="#93c5fd" font-weight="600">1</text>
+<circle cx="-79" cy="-84" r="3" fill="#38bdf8"/>
+<text class="m t6" x="-70" y="-80" text-anchor="start" fill="#e2e8f0">1A</text>
+</g>
+<g class="dip-pin-visual">
+<line class="s32" x1="-84" y1="-56" x2="-106" y2="-56" stroke="#f43f5e"/>
+<text class="mc" x="-101" y="-65" text-anchor="middle" font-size="9.5" fill="#93c5fd" font-weight="600">2</text>
+<circle cx="-79" cy="-56" r="3" fill="#38bdf8"/>
+<text class="m t6" x="-70" y="-52" text-anchor="start" fill="#e2e8f0">1B</text>
+</g>
+<g class="dip-pin-visual">
+<line class="s32" x1="-84" y1="-28" x2="-106" y2="-28" stroke="#38bdf8"/>
+<text class="mc" x="-101" y="-37" text-anchor="middle" font-size="9.5" fill="#93c5fd" font-weight="600">3</text>
+<circle cx="-79" cy="-28" r="3" fill="#38bdf8"/>
+<text class="m t6" x="-70" y="-24" text-anchor="start" fill="#e2e8f0">1Y</text>
+</g>
+<g class="dip-pin-visual">
+<line class="s32" x1="-84" y1="0" x2="-106" y2="0" stroke="#38bdf8"/>
+<text class="mc" x="-101" y="-9" text-anchor="middle" font-size="9.5" fill="#93c5fd" font-weight="600">4</text>
+<circle cx="-79" cy="0" r="3" fill="#34d399"/>
+<text class="m t6" x="-70" y="4" text-anchor="start" fill="#e2e8f0">2A</text>
+</g>
+<g class="dip-pin-visual">
+<line class="s32" x1="-84" y1="28" x2="-106" y2="28" stroke="#38bdf8"/>
+<text class="mc" x="-101" y="19" text-anchor="middle" font-size="9.5" fill="#93c5fd" font-weight="600">5</text>
+<circle cx="-79" cy="28" r="3" fill="#34d399"/>
+<text class="m t6" x="-70" y="32" text-anchor="start" fill="#e2e8f0">2B</text>
+</g>
+<g class="dip-pin-visual">
+<line class="s32" x1="-84" y1="56" x2="-106" y2="56" stroke="#38bdf8"/>
+<text class="mc" x="-101" y="47" text-anchor="middle" font-size="9.5" fill="#93c5fd" font-weight="600">6</text>
+<circle cx="-79" cy="56" r="3" fill="#34d399"/>
+<text class="m t6" x="-70" y="60" text-anchor="start" fill="#e2e8f0">2Y</text>
+</g>
+<g class="dip-pin-visual">
+<line class="s32" x1="-84" y1="84" x2="-106" y2="84" stroke="#38bdf8"/>
+<text class="mc" x="-101" y="75" text-anchor="middle" font-size="9.5" fill="#93c5fd" font-weight="600">7</text>
+<text class="m t7" x="-70" y="88" text-anchor="start" fill="#60a5fa">GND</text>
+</g>
+<g class="dip-pin-visual">
+<line class="s32" x1="84" y1="-84" x2="106" y2="-84" stroke="#f43f5e"/>
+<text class="mc" x="101" y="-93" text-anchor="middle" font-size="9.5" fill="#93c5fd" font-weight="600">14</text>
+<text class="m t7" x="70" y="-80" text-anchor="end" fill="#f87171">VCC</text>
+</g>
+<g class="dip-pin-visual">
+<line class="s32" x1="84" y1="-56" x2="106" y2="-56" stroke="#38bdf8"/>
+<text class="mc" x="101" y="-65" text-anchor="middle" font-size="9.5" fill="#93c5fd" font-weight="600">13</text>
+<circle cx="79" cy="-56" r="3" fill="#f472b6"/>
+<text class="m t6" x="70" y="-52" text-anchor="end" fill="#e2e8f0">4B</text>
+</g>
+<g class="dip-pin-visual">
+<line class="s32" x1="84" y1="-28" x2="106" y2="-28" stroke="#38bdf8"/>
+<text class="mc" x="101" y="-37" text-anchor="middle" font-size="9.5" fill="#93c5fd" font-weight="600">12</text>
+<circle cx="79" cy="-28" r="3" fill="#f472b6"/>
+<text class="m t6" x="70" y="-24" text-anchor="end" fill="#e2e8f0">4A</text>
+</g>
+<g class="dip-pin-visual">
+<line class="s32" x1="84" y1="0" x2="106" y2="0" stroke="#38bdf8"/>
+<text class="mc" x="101" y="-9" text-anchor="middle" font-size="9.5" fill="#93c5fd" font-weight="600">11</text>
+<circle cx="79" cy="0" r="3" fill="#f472b6"/>
+<text class="m t6" x="70" y="4" text-anchor="end" fill="#e2e8f0">4Y</text>
+</g>
+<g class="dip-pin-visual">
+<line class="s32" x1="84" y1="28" x2="106" y2="28" stroke="#38bdf8"/>
+<text class="mc" x="101" y="19" text-anchor="middle" font-size="9.5" fill="#93c5fd" font-weight="600">10</text>
+<circle cx="79" cy="28" r="3" fill="#fbbf24"/>
+<text class="m t6" x="70" y="32" text-anchor="end" fill="#e2e8f0">3B</text>
+</g>
+<g class="dip-pin-visual">
+<line class="s32" x1="84" y1="56" x2="106" y2="56" stroke="#38bdf8"/>
+<text class="mc" x="101" y="47" text-anchor="middle" font-size="9.5" fill="#93c5fd" font-weight="600">9</text>
+<circle cx="79" cy="56" r="3" fill="#fbbf24"/>
+<text class="m t6" x="70" y="60" text-anchor="end" fill="#e2e8f0">3A</text>
+</g>
+<g class="dip-pin-visual">
+<line class="s32" x1="84" y1="84" x2="106" y2="84" stroke="#f43f5e"/>
+<text class="mc" x="101" y="75" text-anchor="middle" font-size="9.5" fill="#93c5fd" font-weight="600">8</text>
+<circle cx="79" cy="84" r="3" fill="#fbbf24"/>
+<text class="m t6" x="70" y="88" text-anchor="end" fill="#e2e8f0">3Y</text>
+</g>
+</g>
+<g transform="translate(420,480)">
+<rect x="-84" y="-106" width="168" height="212" rx="9" fill="#1d2a44" stroke="#475569" stroke-width="2"/>
+<rect x="-78" y="-100" width="156" height="200" rx="6" fill="none" stroke="#2d3d5e" stroke-width="1"/>
+<circle cx="0" cy="-106" r="10" fill="#0b1426" stroke="#475569" stroke-width="1.5"/>
+<circle cx="-71" cy="-92" r="2.8" fill="#64748b"/>
+<text x="0" y="-123" text-anchor="middle" font-size="11" fill="#94a3b8" paint-order="stroke" stroke="#0b1426" stroke-width="4">四 2 输入与门</text>
+<text class="mc" x="0" y="-5" text-anchor="middle" font-size="16" font-weight="800" fill="#f8fafc" letter-spacing="0.2">74LS08</text>
+<rect x="-25" y="8" width="50" height="21" rx="10.5" fill="#0e7490" fill-opacity="0.22" stroke="#22d3ee" stroke-width="1" stroke-opacity="0.55"/>
+<text class="t7" x="0" y="23" text-anchor="middle" fill="#67e8f9">U2</text>
+<g class="dip-pin-visual">
+<line class="s32" x1="-84" y1="-84" x2="-106" y2="-84" stroke="#f43f5e"/>
+<text class="mc" x="-101" y="-93" text-anchor="middle" font-size="9.5" fill="#93c5fd" font-weight="600">1</text>
+<circle cx="-79" cy="-84" r="3" fill="#38bdf8"/>
+<text class="m t6" x="-70" y="-80" text-anchor="start" fill="#e2e8f0">1A</text>
+</g>
+<g class="dip-pin-visual">
+<line class="s32" x1="-84" y1="-56" x2="-106" y2="-56" stroke="#f43f5e"/>
+<text class="mc" x="-101" y="-65" text-anchor="middle" font-size="9.5" fill="#93c5fd" font-weight="600">2</text>
+<circle cx="-79" cy="-56" r="3" fill="#38bdf8"/>
+<text class="m t6" x="-70" y="-52" text-anchor="start" fill="#e2e8f0">1B</text>
+</g>
+<g class="dip-pin-visual">
+<line class="s32" x1="-84" y1="-28" x2="-106" y2="-28" stroke="#f43f5e"/>
+<text class="mc" x="-101" y="-37" text-anchor="middle" font-size="9.5" fill="#93c5fd" font-weight="600">3</text>
+<circle cx="-79" cy="-28" r="3" fill="#38bdf8"/>
+<text class="m t6" x="-70" y="-24" text-anchor="start" fill="#e2e8f0">1Y</text>
+</g>
+<g class="dip-pin-visual">
+<line class="s32" x1="-84" y1="0" x2="-106" y2="0" stroke="#38bdf8"/>
+<text class="mc" x="-101" y="-9" text-anchor="middle" font-size="9.5" fill="#93c5fd" font-weight="600">4</text>
+<circle cx="-79" cy="0" r="3" fill="#34d399"/>
+<text class="m t6" x="-70" y="4" text-anchor="start" fill="#e2e8f0">2A</text>
+</g>
+<g class="dip-pin-visual">
+<line class="s32" x1="-84" y1="28" x2="-106" y2="28" stroke="#38bdf8"/>
+<text class="mc" x="-101" y="19" text-anchor="middle" font-size="9.5" fill="#93c5fd" font-weight="600">5</text>
+<circle cx="-79" cy="28" r="3" fill="#34d399"/>
+<text class="m t6" x="-70" y="32" text-anchor="start" fill="#e2e8f0">2B</text>
+</g>
+<g class="dip-pin-visual">
+<line class="s32" x1="-84" y1="56" x2="-106" y2="56" stroke="#38bdf8"/>
+<text class="mc" x="-101" y="47" text-anchor="middle" font-size="9.5" fill="#93c5fd" font-weight="600">6</text>
+<circle cx="-79" cy="56" r="3" fill="#34d399"/>
+<text class="m t6" x="-70" y="60" text-anchor="start" fill="#e2e8f0">2Y</text>
+</g>
+<g class="dip-pin-visual">
+<line class="s32" x1="-84" y1="84" x2="-106" y2="84" stroke="#38bdf8"/>
+<text class="mc" x="-101" y="75" text-anchor="middle" font-size="9.5" fill="#93c5fd" font-weight="600">7</text>
+<text class="m t7" x="-70" y="88" text-anchor="start" fill="#60a5fa">GND</text>
+</g>
+<g class="dip-pin-visual">
+<line class="s32" x1="84" y1="-84" x2="106" y2="-84" stroke="#f43f5e"/>
+<text class="mc" x="101" y="-93" text-anchor="middle" font-size="9.5" fill="#93c5fd" font-weight="600">14</text>
+<text class="m t7" x="70" y="-80" text-anchor="end" fill="#f87171">VCC</text>
+</g>
+<g class="dip-pin-visual">
+<line class="s32" x1="84" y1="-56" x2="106" y2="-56" stroke="#38bdf8"/>
+<text class="mc" x="101" y="-65" text-anchor="middle" font-size="9.5" fill="#93c5fd" font-weight="600">13</text>
+<circle cx="79" cy="-56" r="3" fill="#f472b6"/>
+<text class="m t6" x="70" y="-52" text-anchor="end" fill="#e2e8f0">4B</text>
+</g>
+<g class="dip-pin-visual">
+<line class="s32" x1="84" y1="-28" x2="106" y2="-28" stroke="#38bdf8"/>
+<text class="mc" x="101" y="-37" text-anchor="middle" font-size="9.5" fill="#93c5fd" font-weight="600">12</text>
+<circle cx="79" cy="-28" r="3" fill="#f472b6"/>
+<text class="m t6" x="70" y="-24" text-anchor="end" fill="#e2e8f0">4A</text>
+</g>
+<g class="dip-pin-visual">
+<line class="s32" x1="84" y1="0" x2="106" y2="0" stroke="#38bdf8"/>
+<text class="mc" x="101" y="-9" text-anchor="middle" font-size="9.5" fill="#93c5fd" font-weight="600">11</text>
+<circle cx="79" cy="0" r="3" fill="#f472b6"/>
+<text class="m t6" x="70" y="4" text-anchor="end" fill="#e2e8f0">4Y</text>
+</g>
+<g class="dip-pin-visual">
+<line class="s32" x1="84" y1="28" x2="106" y2="28" stroke="#38bdf8"/>
+<text class="mc" x="101" y="19" text-anchor="middle" font-size="9.5" fill="#93c5fd" font-weight="600">10</text>
+<circle cx="79" cy="28" r="3" fill="#fbbf24"/>
+<text class="m t6" x="70" y="32" text-anchor="end" fill="#e2e8f0">3B</text>
+</g>
+<g class="dip-pin-visual">
+<line class="s32" x1="84" y1="56" x2="106" y2="56" stroke="#38bdf8"/>
+<text class="mc" x="101" y="47" text-anchor="middle" font-size="9.5" fill="#93c5fd" font-weight="600">9</text>
+<circle cx="79" cy="56" r="3" fill="#fbbf24"/>
+<text class="m t6" x="70" y="60" text-anchor="end" fill="#e2e8f0">3A</text>
+</g>
+<g class="dip-pin-visual">
+<line class="s32" x1="84" y1="84" x2="106" y2="84" stroke="#f43f5e"/>
+<text class="mc" x="101" y="75" text-anchor="middle" font-size="9.5" fill="#93c5fd" font-weight="600">8</text>
+<circle cx="79" cy="84" r="3" fill="#fbbf24"/>
+<text class="m t6" x="70" y="88" text-anchor="end" fill="#e2e8f0">3Y</text>
+</g>
+</g></g><g><circle cx="500" cy="60" r="5.2" fill="#f43f5e" stroke="#0b1426" stroke-width="1.6"/><circle cx="500" cy="360" r="5.2" fill="#f43f5e" stroke="#0b1426" stroke-width="1.6"/><circle cx="260" cy="80" r="5.2" fill="#38bdf8" stroke="#0b1426" stroke-width="1.6"/><circle cx="260" cy="370" r="5.2" fill="#38bdf8" stroke="#0b1426" stroke-width="1.6"/><circle cx="680" cy="130" r="5.2" fill="#38bdf8" stroke="#0b1426" stroke-width="1.6"/><circle cx="680" cy="430" r="5.2" fill="#38bdf8" stroke="#0b1426" stroke-width="1.6"/><circle cx="154" cy="50" r="5.2" fill="#38bdf8" stroke="#0b1426" stroke-width="1.6"/><circle cx="168" cy="200" r="5.2" fill="#f43f5e" stroke="#0b1426" stroke-width="1.6"/><circle cx="168" cy="300" r="5.2" fill="#f43f5e" stroke="#0b1426" stroke-width="1.6"/><circle cx="26" cy="440" r="5.2" fill="#f43f5e" stroke="#0b1426" stroke-width="1.6"/><circle cx="314" cy="96" r="5.2" fill="#f43f5e" stroke="#0b1426" stroke-width="1.6"/><circle cx="314" cy="124" r="5.2" fill="#f43f5e" stroke="#0b1426" stroke-width="1.6"/><circle cx="314" cy="152" r="5.2" fill="#38bdf8" stroke="#0b1426" stroke-width="1.6"/><circle cx="314" cy="180" r="5.2" fill="#38bdf8" stroke="#0b1426" stroke-width="1.6"/><circle cx="314" cy="208" r="5.2" fill="#38bdf8" stroke="#0b1426" stroke-width="1.6"/><circle cx="314" cy="236" r="5.2" fill="#38bdf8" stroke="#0b1426" stroke-width="1.6"/><circle cx="314" cy="264" r="5.2" fill="#38bdf8" stroke="#0b1426" stroke-width="1.6"/><circle cx="526" cy="96" r="5.2" fill="#f43f5e" stroke="#0b1426" stroke-width="1.6"/><circle cx="526" cy="124" r="5.2" fill="#38bdf8" stroke="#0b1426" stroke-width="1.6"/><circle cx="526" cy="152" r="5.2" fill="#38bdf8" stroke="#0b1426" stroke-width="1.6"/><circle cx="526" cy="180" r="5.2" fill="#38bdf8" stroke="#0b1426" stroke-width="1.6"/><circle cx="526" cy="208" r="5.2" fill="#38bdf8" stroke="#0b1426" stroke-width="1.6"/><circle cx="526" cy="236" r="5.2" fill="#38bdf8" stroke="#0b1426" stroke-width="1.6"/><circle cx="526" cy="264" r="5.2" fill="#38bdf8" stroke="#0b1426" stroke-width="1.6"/><circle cx="314" cy="396" r="5.2" fill="#f43f5e" stroke="#0b1426" stroke-width="1.6"/><circle cx="314" cy="424" r="5.2" fill="#f43f5e" stroke="#0b1426" stroke-width="1.6"/><circle cx="314" cy="452" r="5.2" fill="#f43f5e" stroke="#0b1426" stroke-width="1.6"/><circle cx="314" cy="480" r="5.2" fill="#38bdf8" stroke="#0b1426" stroke-width="1.6"/><circle cx="314" cy="508" r="5.2" fill="#38bdf8" stroke="#0b1426" stroke-width="1.6"/><circle cx="314" cy="536" r="5.2" fill="#38bdf8" stroke="#0b1426" stroke-width="1.6"/><circle cx="314" cy="564" r="5.2" fill="#38bdf8" stroke="#0b1426" stroke-width="1.6"/><circle cx="526" cy="396" r="5.2" fill="#f43f5e" stroke="#0b1426" stroke-width="1.6"/><circle cx="526" cy="424" r="5.2" fill="#38bdf8" stroke="#0b1426" stroke-width="1.6"/><circle cx="526" cy="452" r="5.2" fill="#38bdf8" stroke="#0b1426" stroke-width="1.6"/><circle cx="526" cy="480" r="5.2" fill="#38bdf8" stroke="#0b1426" stroke-width="1.6"/><circle cx="526" cy="508" r="5.2" fill="#38bdf8" stroke="#0b1426" stroke-width="1.6"/><circle cx="526" cy="536" r="5.2" fill="#38bdf8" stroke="#0b1426" stroke-width="1.6"/><circle cx="526" cy="564" r="5.2" fill="#38bdf8" stroke="#0b1426" stroke-width="1.6"/></g>
+</g>
+<line x1="0" y1="758" x2="960" y2="758" stroke="#1e293b" stroke-width="1"/>
+<g transform="translate(32,798)" font-size="12" fill="#cbd5e1">
+<line class="s35" x1="0" y1="-4" x2="26" y2="-4" stroke="#f43f5e"/>
+<text x="32" y="0">高电平 1 (H)</text>
+<line class="s35" x1="116" y1="-4" x2="142" y2="-4" stroke="#38bdf8"/>
+<text x="148" y="0">低电平 0 (L)</text>
+<line x1="232" y1="-4" x2="258" y2="-4" stroke="#64748b" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="264" y="0">浮空 Z</text>
+<line x1="326" y1="-4" x2="352" y2="-4" stroke="#f59e0b" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="358" y="0">不确定 / 冲突 X</text>
+<circle cx="512" cy="-4" r="4" fill="#38bdf8"/><circle cx="524" cy="-4" r="4" fill="#34d399"/>
+<text x="534" y="0">引脚旁彩点 = 同一内部逻辑门</text>
+</g>
+<text class="t6" x="932" y="798" text-anchor="end" fill="#64748b">LogicLab Studio · 74LS 数字逻辑工作台</text>
+</svg>

@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    name: Node 内核与报告单元测试
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20.x, 22.x]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Run unit tests (node:test, zero deps)
+        run: npm test
+
+      - name: Syntax check frontend modules
+        run: |
+          node --check src/ui/app.js
+          node --check src/ui/svg-renderer.js
+          node --check scripts/serve.mjs
+
+  browser-e2e:
+    name: 无头 Chrome 端到端测试
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+
+      - name: Run headless Chrome E2E
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: npm run test:e2e

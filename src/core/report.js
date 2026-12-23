@@ -170,7 +170,7 @@ export function generateReportMarkdown(args) {
   lines.push('## 三、实验原理', '', escapeMd(info.principle), '');
   if (info.formulas.length) {
     lines.push('**核心逻辑表达式：**', '');
-    info.formulas.forEach((f) => lines.push(`- \`${f.replace(/\`/g, '')}\``));
+    info.formulas.forEach((f) => lines.push(`- \`${f.replace(/`/g, '')}\``));
     lines.push('');
   }
 

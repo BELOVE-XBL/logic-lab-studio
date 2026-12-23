@@ -23,65 +23,65 @@
 
 <line x1="56" y1="44" x2="76" y2="44" stroke="#64748b" stroke-width="3.2" stroke-linecap="round"/>
 <text x="65" y="39" text-anchor="middle" font-size="8.5" font-family="Consolas,monospace" fill="#93c5fd" font-weight="700">1</text>
-<text class="m" x="87" y="48" text-anchor="start" font-size="10.5" font-weight="700" fill="#f1f5f9">Σ2</text>
+<text class="m t6" x="87" y="48" text-anchor="start" font-size="10.5" font-weight="700" fill="#f1f5f9">Σ2</text>
 
 <line x1="264" y1="44" x2="286" y2="44" stroke="#f87171" stroke-width="3.2" stroke-linecap="round"/>
 <text x="277" y="39" text-anchor="middle" font-size="8.5" font-family="Consolas,monospace" fill="#93c5fd" font-weight="700">16</text>
-<text class="m" x="253" y="48" text-anchor="end" font-size="10.5" font-weight="700" fill="#fca5a5">VCC</text>
+<text class="m t6" x="253" y="48" text-anchor="end" font-size="10.5" font-weight="700" fill="#fca5a5">VCC</text>
 
 <line x1="56" y1="73" x2="76" y2="73" stroke="#64748b" stroke-width="3.2" stroke-linecap="round"/>
 <text x="65" y="68" text-anchor="middle" font-size="8.5" font-family="Consolas,monospace" fill="#93c5fd" font-weight="700">2</text>
-<text class="m" x="87" y="77" text-anchor="start" font-size="10.5" font-weight="700" fill="#f1f5f9">B2</text>
+<text class="m t6" x="87" y="77" text-anchor="start" font-size="10.5" font-weight="700" fill="#f1f5f9">B2</text>
 
 <line x1="264" y1="73" x2="286" y2="73" stroke="#64748b" stroke-width="3.2" stroke-linecap="round"/>
 <text x="277" y="68" text-anchor="middle" font-size="8.5" font-family="Consolas,monospace" fill="#93c5fd" font-weight="700">15</text>
-<text class="m" x="253" y="77" text-anchor="end" font-size="10.5" font-weight="700" fill="#f1f5f9">B3</text>
+<text class="m t6" x="253" y="77" text-anchor="end" font-size="10.5" font-weight="700" fill="#f1f5f9">B3</text>
 
 <line x1="56" y1="102" x2="76" y2="102" stroke="#64748b" stroke-width="3.2" stroke-linecap="round"/>
 <text x="65" y="97" text-anchor="middle" font-size="8.5" font-family="Consolas,monospace" fill="#93c5fd" font-weight="700">3</text>
-<text class="m" x="87" y="106" text-anchor="start" font-size="10.5" font-weight="700" fill="#f1f5f9">A2</text>
+<text class="m t6" x="87" y="106" text-anchor="start" font-size="10.5" font-weight="700" fill="#f1f5f9">A2</text>
 
 <line x1="264" y1="102" x2="286" y2="102" stroke="#64748b" stroke-width="3.2" stroke-linecap="round"/>
 <text x="277" y="97" text-anchor="middle" font-size="8.5" font-family="Consolas,monospace" fill="#93c5fd" font-weight="700">14</text>
-<text class="m" x="253" y="106" text-anchor="end" font-size="10.5" font-weight="700" fill="#f1f5f9">A3</text>
+<text class="m t6" x="253" y="106" text-anchor="end" font-size="10.5" font-weight="700" fill="#f1f5f9">A3</text>
 
 <line x1="56" y1="131" x2="76" y2="131" stroke="#64748b" stroke-width="3.2" stroke-linecap="round"/>
 <text x="65" y="126" text-anchor="middle" font-size="8.5" font-family="Consolas,monospace" fill="#93c5fd" font-weight="700">4</text>
-<text class="m" x="87" y="135" text-anchor="start" font-size="10.5" font-weight="700" fill="#f1f5f9">Σ1</text>
+<text class="m t6" x="87" y="135" text-anchor="start" font-size="10.5" font-weight="700" fill="#f1f5f9">Σ1</text>
 
 <line x1="264" y1="131" x2="286" y2="131" stroke="#64748b" stroke-width="3.2" stroke-linecap="round"/>
 <text x="277" y="126" text-anchor="middle" font-size="8.5" font-family="Consolas,monospace" fill="#93c5fd" font-weight="700">13</text>
-<text class="m" x="253" y="135" text-anchor="end" font-size="10.5" font-weight="700" fill="#f1f5f9">Σ3</text>
+<text class="m t6" x="253" y="135" text-anchor="end" font-size="10.5" font-weight="700" fill="#f1f5f9">Σ3</text>
 
 <line x1="56" y1="160" x2="76" y2="160" stroke="#64748b" stroke-width="3.2" stroke-linecap="round"/>
 <text x="65" y="155" text-anchor="middle" font-size="8.5" font-family="Consolas,monospace" fill="#93c5fd" font-weight="700">5</text>
-<text class="m" x="87" y="164" text-anchor="start" font-size="10.5" font-weight="700" fill="#f1f5f9">A1</text>
+<text class="m t6" x="87" y="164" text-anchor="start" font-size="10.5" font-weight="700" fill="#f1f5f9">A1</text>
 
 <line x1="264" y1="160" x2="286" y2="160" stroke="#64748b" stroke-width="3.2" stroke-linecap="round"/>
 <text x="277" y="155" text-anchor="middle" font-size="8.5" font-family="Consolas,monospace" fill="#93c5fd" font-weight="700">12</text>
-<text class="m" x="253" y="164" text-anchor="end" font-size="10.5" font-weight="700" fill="#f1f5f9">A4</text>
+<text class="m t6" x="253" y="164" text-anchor="end" font-size="10.5" font-weight="700" fill="#f1f5f9">A4</text>
 
 <line x1="56" y1="189" x2="76" y2="189" stroke="#64748b" stroke-width="3.2" stroke-linecap="round"/>
 <text x="65" y="184" text-anchor="middle" font-size="8.5" font-family="Consolas,monospace" fill="#93c5fd" font-weight="700">6</text>
-<text class="m" x="87" y="193" text-anchor="start" font-size="10.5" font-weight="700" fill="#f1f5f9">B1</text>
+<text class="m t6" x="87" y="193" text-anchor="start" font-size="10.5" font-weight="700" fill="#f1f5f9">B1</text>
 
 <line x1="264" y1="189" x2="286" y2="189" stroke="#64748b" stroke-width="3.2" stroke-linecap="round"/>
 <text x="277" y="184" text-anchor="middle" font-size="8.5" font-family="Consolas,monospace" fill="#93c5fd" font-weight="700">11</text>
-<text class="m" x="253" y="193" text-anchor="end" font-size="10.5" font-weight="700" fill="#f1f5f9">B4</text>
+<text class="m t6" x="253" y="193" text-anchor="end" font-size="10.5" font-weight="700" fill="#f1f5f9">B4</text>
 
 <line x1="56" y1="218" x2="76" y2="218" stroke="#64748b" stroke-width="3.2" stroke-linecap="round"/>
 <text x="65" y="213" text-anchor="middle" font-size="8.5" font-family="Consolas,monospace" fill="#93c5fd" font-weight="700">7</text>
-<text class="m" x="87" y="222" text-anchor="start" font-size="10.5" font-weight="700" fill="#f1f5f9">C0</text>
+<text class="m t6" x="87" y="222" text-anchor="start" font-size="10.5" font-weight="700" fill="#f1f5f9">C0</text>
 
 <line x1="264" y1="218" x2="286" y2="218" stroke="#64748b" stroke-width="3.2" stroke-linecap="round"/>
 <text x="277" y="213" text-anchor="middle" font-size="8.5" font-family="Consolas,monospace" fill="#93c5fd" font-weight="700">10</text>
-<text class="m" x="253" y="222" text-anchor="end" font-size="10.5" font-weight="700" fill="#f1f5f9">Σ4</text>
+<text class="m t6" x="253" y="222" text-anchor="end" font-size="10.5" font-weight="700" fill="#f1f5f9">Σ4</text>
 
 <line x1="56" y1="247" x2="76" y2="247" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round"/>
 <text x="65" y="242" text-anchor="middle" font-size="8.5" font-family="Consolas,monospace" fill="#93c5fd" font-weight="700">8</text>
-<text class="m" x="87" y="251" text-anchor="start" font-size="10.5" font-weight="700" fill="#7dd3fc">GND</text>
+<text class="m t6" x="87" y="251" text-anchor="start" font-size="10.5" font-weight="700" fill="#7dd3fc">GND</text>
 
 <line x1="264" y1="247" x2="286" y2="247" stroke="#64748b" stroke-width="3.2" stroke-linecap="round"/>
 <text x="277" y="242" text-anchor="middle" font-size="8.5" font-family="Consolas,monospace" fill="#93c5fd" font-weight="700">9</text>
-<text class="m" x="253" y="251" text-anchor="end" font-size="10.5" font-weight="700" fill="#f1f5f9">C4</text>
+<text class="m t6" x="253" y="251" text-anchor="end" font-size="10.5" font-weight="700" fill="#f1f5f9">C4</text>
 </svg>

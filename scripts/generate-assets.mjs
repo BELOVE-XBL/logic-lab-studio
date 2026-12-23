@@ -114,4 +114,3 @@ function buildArchitectureSvg() {
 
 saveSvg('architecture.svg', buildArchitectureSvg());
 console.log('\n全部 SVG 配图生成完毕（纯文本 UTF-8，可直接通过 GitHub 推送）。');
-

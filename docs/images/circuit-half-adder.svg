@@ -179,7 +179,7 @@
 <text class="m t6" x="70" y="60" text-anchor="end" fill="#e2e8f0">3A</text>
 </g>
 <g class="dip-pin-visual">
-<line class="s32" x1="84" y1="84" x2="106" y2="84" stroke="#f43f5e"/>
+<line class="s32" x1="84" y1="84" x2="106" y2="84" stroke="#38bdf8"/>
 <text class="mc" x="101" y="75" text-anchor="middle" font-size="9.5" fill="#93c5fd" font-weight="600">8</text>
 <circle cx="79" cy="84" r="3" fill="#fbbf24"/>
 <text class="m t6" x="70" y="88" text-anchor="end" fill="#e2e8f0">3Y</text>
@@ -271,7 +271,7 @@
 <text class="m t6" x="70" y="60" text-anchor="end" fill="#e2e8f0">3A</text>
 </g>
 <g class="dip-pin-visual">
-<line class="s32" x1="84" y1="84" x2="106" y2="84" stroke="#f43f5e"/>
+<line class="s32" x1="84" y1="84" x2="106" y2="84" stroke="#38bdf8"/>
 <text class="mc" x="101" y="75" text-anchor="middle" font-size="9.5" fill="#93c5fd" font-weight="600">8</text>
 <circle cx="79" cy="84" r="3" fill="#fbbf24"/>
 <text class="m t6" x="70" y="88" text-anchor="end" fill="#e2e8f0">3Y</text>

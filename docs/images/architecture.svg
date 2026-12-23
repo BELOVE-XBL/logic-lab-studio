@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-label="LogicLab Studio 系统架构图">
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+      </marker>
+    </defs>
+    <rect width="1200" height="560" rx="16" fill="#0b1426"/>
+    <text x="54" y="46" font-size="24" font-weight="800" fill="#f8fafc">LogicLab Studio 系统架构</text>
+    <text x="1146" y="46" text-anchor="end" font-size="13" fill="#67e8f9">零第三方依赖 · 原生 ES Modules · 纯函数可测试内核</text>
+    
+      <text x="54" y="104" font-size="13" font-weight="700" fill="#22d3ee">交互与展示层（src/ui）</text>
+      
+        <rect x="54" y="120" width="354" height="70" rx="10" fill="#152238" stroke="#2b4166"/>
+        <text x="70" y="147" font-size="14.5" font-weight="700" fill="#f8fafc">工作台三栏界面</text>
+        <text x="70" y="170" font-size="11.5" fill="#94a3b8">app.js · 闯关向导 / 元件库 / 实物接线单</text>
+        <rect x="430" y="120" width="354" height="70" rx="10" fill="#152238" stroke="#2b4166"/>
+        <text x="446" y="147" font-size="14.5" font-weight="700" fill="#f8fafc">SVG 矢量画布</text>
+        <text x="446" y="170" font-size="11.5" fill="#94a3b8">svg-renderer.js · 零 DOM 纯字符串渲染</text>
+        <rect x="806" y="120" width="354" height="70" rx="10" fill="#152238" stroke="#2b4166"/>
+        <text x="822" y="147" font-size="14.5" font-weight="700" fill="#f8fafc">ERC 诊断 &amp; 引脚速查</text>
+        <text x="822" y="170" font-size="11.5" fill="#94a3b8">点击一键定位引脚 · 实时电平叠加 DIP 图</text>
+      <text x="54" y="260" font-size="13" font-weight="700" fill="#38bdf8">仿真与验证引擎（src/core/engine.js）</text>
+      
+        <rect x="54" y="276" width="354" height="70" rx="10" fill="#152238" stroke="#2b4166"/>
+        <text x="70" y="303" font-size="14.5" font-weight="700" fill="#f8fafc">电气网络建模</text>
+        <text x="70" y="326" font-size="11.5" fill="#94a3b8">并查集合并引脚节点 · VCC/GND 供电判定</text>
+        <rect x="430" y="276" width="354" height="70" rx="10" fill="#152238" stroke="#2b4166"/>
+        <text x="446" y="303" font-size="14.5" font-weight="700" fill="#f8fafc">四值逻辑求解</text>
+        <text x="446" y="326" font-size="11.5" fill="#94a3b8">0 / 1 / Z / X 不动点迭代 · TTL 悬空对比</text>
+        <rect x="806" y="276" width="354" height="70" rx="10" fill="#152238" stroke="#2b4166"/>
+        <text x="822" y="303" font-size="14.5" font-weight="700" fill="#f8fafc">时序与 ERC 诊断</text>
+        <text x="822" y="326" font-size="11.5" fill="#94a3b8">D 触发器边沿/异步优先 · Tarjan 组合环检测</text>
+      <text x="54" y="416" font-size="13" font-weight="700" fill="#34d399">数据模型与实验预设（src/core）</text>
+      
+        <rect x="54" y="432" width="354" height="70" rx="10" fill="#152238" stroke="#2b4166"/>
+        <text x="70" y="459" font-size="14.5" font-weight="700" fill="#f8fafc">芯片引脚库 chips.js</text>
+        <text x="70" y="482" font-size="11.5" fill="#94a3b8">9 款 74LS 芯片 + 5 种基础模块 · 手册级引脚</text>
+        <rect x="430" y="432" width="354" height="70" rx="10" fill="#152238" stroke="#2b4166"/>
+        <text x="446" y="459" font-size="14.5" font-weight="700" fill="#f8fafc">几何布线 geometry.js</text>
+        <text x="446" y="482" font-size="11.5" fill="#94a3b8">DIP 坐标系 · 自动绕障平滑/圆角折线布线</text>
+        <rect x="806" y="432" width="354" height="70" rx="10" fill="#152238" stroke="#2b4166"/>
+        <text x="822" y="459" font-size="14.5" font-weight="700" fill="#f8fafc">8 大实验 experiments.js</text>
+        <text x="822" y="482" font-size="11.5" fill="#94a3b8">演示电路与闯关步骤同源 · 报告 report.js</text>
+    <g stroke="#64748b" stroke-width="2" marker-end="url(#arr)">
+      <line x1="231" y1="400" x2="231" y2="348"/>
+      <line x1="231" y1="244" x2="231" y2="192"/>
+      <line x1="607" y1="344" x2="607" y2="396"/>
+      <line x1="983" y1="344" x2="983" y2="396"/>
+    </g>
+    <text x="54" y="542" font-size="11.5" fill="#64748b">数据流：用户连线 → 不可变电路 JSON（支持撤销重做）→ 电气网络合并与四值仿真 → ERC 诊断 / 真值表 / 功能自检 / A4 报告与 SVG 导出</text>
+  </svg>
